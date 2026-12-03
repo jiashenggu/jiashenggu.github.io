@@ -1,0 +1,174 @@
+---
+import { translateFor, type Language } from "../data/i18n";
+
+interface Props {
+  lang?: Language;
+}
+
+const t = translateFor(Astro.props.lang ?? "en");
+const chapters = [
+  {
+    time: 0,
+    stamp: "0:00",
+    label: t("Tracking 9-step assembly progress", "九步装配进度追踪"),
+  },
+  {
+    time: 17,
+    stamp: "0:17",
+    label: t("Using progress to train GR00T 2", "用进度信号后训练 GR00T 2"),
+  },
+];
+---
+
+<figure class="grana-visual" data-grana-visual>
+  <video
+    controls
+    muted
+    playsinline
+    preload="metadata"
+    width="1920"
+    height="1080"
+    poster="/videos/grana-overview.webp"
+    aria-label={t(
+      "Grana compositional progress tracking across nine airplane-assembly subtasks followed by progress-driven post-training results",
+      "Grana 九步飞机装配组合式进度追踪与进度奖励驱动后训练演示",
+    )}
+  >
+    <source src="/videos/grana-overview.mp4" type="video/mp4" />
+    <a href="/videos/grana-overview.mp4">{t("Watch demo", "观看演示")}</a>
+  </video>
+
+  <div class="grana-chapters" role="group" aria-label={t("Video chapters", "视频分段")}>
+    {chapters.map((chapter, index) => (
+      <button
+        type="button"
+        class:list={["grana-chapter", { "is-active": index === 0 }]}
+        data-grana-seek={chapter.time}
+      >
+        <span class="chapter-time">{chapter.stamp}</span>
+        <span>{chapter.label}</span>
+      </button>
+    ))}
+  </div>
+
+  <figcaption class="grana-caption">
+    {t(
+      "0:00–0:17: Tracking progress across a 9-step airplane assembly, trained on subtask and action-quality labels from our annotation system. 0:17–1:02: When a wing drops, Grana's progress falls while the baseline misses it; those progress changes then train GR00T 2 via offline RL and weighted BC.",
+      "0:00–0:17：基于我们标注系统的子任务与动作质量标签，实时追踪九步飞机装配的完成进度。0:17–1:02：机翼脱落时 Grana 进度立刻回落而基线无反应，这些进度变化随后用于 GR00T 2 的离线 RL 与加权 BC 后训练。",
+    )}
+    {" "}
+    <a href="https://research.nvidia.com/labs/gear/grana/" target="_blank" rel="noopener noreferrer">
+      {t("Source: NVIDIA Grana", "视频来源：NVIDIA Grana")}
+    </a>{t(".", "。")}
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-grana-visual]").forEach((root) => {
+    const video = root.querySelector("video");
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-grana-seek]")];
+    if (!video || !buttons.length) return;
+
+    const updateActive = () => {
+      const current = video.currentTime;
+      let activeIndex = 0;
+      buttons.forEach((button, index) => {
+        const start = Number(button.dataset.granaSeek ?? 0);
+        if (current >= start - 0.15) activeIndex = index;
+      });
+      buttons.forEach((button, index) => {
+        button.classList.toggle("is-active", index === activeIndex);
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        video.currentTime = Number(button.dataset.granaSeek ?? 0);
+        video.play().catch(() => {});
+        updateActive();
+      });
+    });
+
+    video.addEventListener("timeupdate", updateActive);
+  });
+</script>
+
+<style>
+  .grana-visual {
+    margin: 20px 0 0;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #0e1114;
+  }
+
+  video:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .grana-chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .grana-chapter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface, #fff);
+    color: var(--body-ink);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.4;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .grana-chapter:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .grana-chapter.is-active {
+    border-color: var(--accent-strong);
+    color: var(--ink);
+  }
+
+  .chapter-time {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grana-chapter.is-active .chapter-time {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .grana-caption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .grana-caption a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

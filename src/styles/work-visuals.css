@@ -1,4 +1,5 @@
-#experience {
+#experience,
+#systems {
   container: current-work / inline-size;
   --diagram-data: #c3c9d0;
   --diagram-data-dark: #aeb5be;
@@ -14,9 +15,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 28px 32px;
   align-items: start;
-  margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+  margin-top: 0;
 }
 
 .work-topic {

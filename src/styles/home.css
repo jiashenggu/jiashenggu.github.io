@@ -269,6 +269,49 @@
   color: var(--line-strong);
 }
 
+.earlier-paper {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.earlier-paper .entry-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.earlier-paper-title {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.earlier-paper-description {
+  max-width: 62ch;
+  margin: 6px 0 0;
+  color: var(--body-ink);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.earlier-paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.earlier-paper-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
 .research-entry + .research-entry {
   margin-top: 52px;
   padding-top: 28px;

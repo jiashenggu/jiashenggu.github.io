@@ -7,130 +7,421 @@ interface Props {
 
 const t = translateFor(Astro.props.lang ?? "en");
 const project = "https://research.nvidia.com/labs/gear/gr00t-2/";
-const tasks = [
+
+interface DemoMetric {
+  label: string;
+  value: number;
+  unit: string;
+}
+
+interface DemoItem {
+  id: string;
+  shortTitle: string;
+  title: string;
+  badge: string;
+  stat: string;
+  video: string;
+  poster: string;
+  summary: string;
+  metricLabel: string;
+  metrics: DemoMetric[];
+  ariaLabel: string;
+}
+
+interface InsertionPair {
+  key: "cable" | "charger";
+  single: DemoItem;
+  agentic: DemoItem;
+}
+
+const insertionPairs: InsertionPair[] = [
   {
-    id: "cable-insertion",
-    title: t("Cable insertion", "线缆插入"),
-    video: "rl_cable",
-    results: [76, 92, 94],
-    extendedVideo: "agentic_five_cables",
-    extendedLabel: t("Five-cable sequence", "连续插入五根线缆"),
-    extendedDescription: t("Insert five Ethernet cables into a network switch in sequence.", "依次将五根以太网线缆插入交换机。"),
-    extendedResults: [12, 19],
+    key: "cable",
+    single: {
+      id: "cable-single",
+      shortTitle: t("Cable insertion", "网线插入"),
+      title: t("Cable insertion (RL policy)", "网线插入（RL 单项技能）"),
+      badge: t("00:35 · Single skill", "00:35 · 单项技能"),
+      stat: "00:35 · 94%",
+      video: `${project}assets/video/rl_cable.mp4`,
+      poster: `${project}assets/poster/rl_cable.jpg`,
+      summary: t(
+        "Single-skill real-world RL policy inserting an Ethernet cable into a network switch port.",
+        "真机强化学习训练的单项插入策略，将以太网线精准插入交换机网口。",
+      ),
+      metricLabel: t("Task success rate", "任务成功率"),
+      metrics: [
+        { label: "SFT", value: 76, unit: "%" },
+        { label: "GRPO", value: 92, unit: "%" },
+        { label: t("GRPO-induced self-imitation", "GRPO 诱导自模仿"), value: 94, unit: "%" },
+      ],
+      ariaLabel: t("Cable insertion — real-robot RL demo", "网线插入——真机 RL 演示"),
+    },
+    agentic: {
+      id: "cable-agentic",
+      shortTitle: t("Five cables", "五根网线"),
+      title: t("Five-cable sequence (Agentic)", "连续插入五根网线（Agentic）"),
+      badge: t("03:31 · Agentic 5/5", "03:31 · Agentic 5 条"),
+      stat: "03:31 · 19/20",
+      video: `${project}assets/video/agentic_five_cables.mp4`,
+      poster: `${project}assets/poster/agentic_five_cables.jpg`,
+      summary: t(
+        "Complete 5/5 sequence: CaP localizes and carries each Ethernet cable, RL-trained GR00T 2 performs insertion, and System 2 verifies link-up across ports 1, 3, 5, 7 and 9.",
+        "完整 5 根连续插入：CaP 负责定位、抓取与递送网线，经过 RL 训练的 GR00T 2 执行精密插口，System 2 逐个校验 1/3/5/7/9 号口连通状态。",
+      ),
+      metricLabel: t("Successful full-task runs · 20 trials", "完整任务成功次数 · 共 20 次试验"),
+      metrics: [
+        { label: t("Without RL", "未使用 RL"), value: 12, unit: "/ 20" },
+        { label: t("With RL", "使用 RL"), value: 19, unit: "/ 20" },
+      ],
+      ariaLabel: t("Five-cable sequence — agentic demo", "连续插入五根网线——智能体演示"),
+    },
   },
   {
-    id: "charger-insertion",
-    title: t("Charger insertion", "充电器插入"),
-    video: "rl_charger",
-    results: [40, 94, 96],
-    extendedVideo: "agentic_five_chargers",
-    extendedLabel: t("Five-charger sequence", "连续插入五个充电器"),
-    extendedDescription: t("Plug five chargers into the outlets a person points at, in order.", "按照人指示的顺序，将五个充电器插入对应插座。"),
-    extendedResults: [2, 20],
+    key: "charger",
+    single: {
+      id: "charger-single",
+      shortTitle: t("Charger insertion", "充电器插入"),
+      title: t("Charger insertion (RL policy)", "充电器插入（RL 单项技能）"),
+      badge: t("00:26 · Single skill", "00:26 · 单项技能"),
+      stat: "00:26 · 96%",
+      video: `${project}assets/video/rl_charger.mp4`,
+      poster: `${project}assets/poster/rl_charger.jpg`,
+      summary: t(
+        "Single-skill real-world RL policy plugging a power charger into a power strip outlet.",
+        "真机强化学习训练的单项插入策略，将电源充电器稳妥插入排插孔位。",
+      ),
+      metricLabel: t("Task success rate", "任务成功率"),
+      metrics: [
+        { label: "SFT", value: 40, unit: "%" },
+        { label: "GRPO", value: 94, unit: "%" },
+        { label: t("GRPO-induced self-imitation", "GRPO 诱导自模仿"), value: 96, unit: "%" },
+      ],
+      ariaLabel: t("Charger insertion — real-robot RL demo", "充电器插入——真机 RL 演示"),
+    },
+    agentic: {
+      id: "charger-agentic",
+      shortTitle: t("Five chargers", "五个充电器"),
+      title: t("Five-charger sequence (Agentic)", "连续插入五个充电器（Agentic）"),
+      badge: t("04:06 · Agentic 5/5", "04:06 · Agentic 5 条"),
+      stat: "04:06 · 20/20",
+      video: `${project}assets/video/agentic_five_chargers.mp4`,
+      poster: `${project}assets/poster/agentic_five_chargers.jpg`,
+      summary: t(
+        "Complete 5/5 sequence: reads human-pointed outlet order (6, 11, 7, 9, 2), stages each charger via CaP, inserts with RL-trained GR00T 2 and verifies power LEDs.",
+        "完整 5 个连续插入：识别人手依次指向的插座顺序（6、11、7、9、2），CaP 抓送对位，RL 训练后的 GR00T 2 精密插入并由 System 2 核验通电状态。",
+      ),
+      metricLabel: t("Successful full-task runs · 20 trials", "完整任务成功次数 · 共 20 次试验"),
+      metrics: [
+        { label: t("Without RL", "未使用 RL"), value: 2, unit: "/ 20" },
+        { label: t("With RL", "使用 RL"), value: 20, unit: "/ 20" },
+      ],
+      ariaLabel: t("Five-charger sequence — agentic demo", "连续插入五个充电器——智能体演示"),
+    },
   },
 ];
-const methods = ["SFT", "GRPO", t("+ self-imitation", "+ 自模仿")];
-const agenticMethods = [t("Without RL", "未使用 RL"), t("With RL", "使用 RL")];
+
+const toyDemos: DemoItem[] = [
+  {
+    id: "toy-plane",
+    shortTitle: t("Toy plane", "玩具飞机"),
+    title: t("Toy plane (1× real-time episode)", "玩具飞机（1× 实速单局）"),
+    badge: "07:07 · 1×",
+    stat: "07:07 · 98/100",
+    video: "/videos/agentic-toy-plane-1x.mp4",
+    poster: "/videos/agentic-toy-plane-1x.webp",
+    summary: t(
+      "Episode 1 at 1× speed: async/sync policy switching; when the upper-wing screw drops, System 2 pauses WAM and uses CaP to clear the drill and retrieve the screw.",
+      "第 1 局 1× 实速：展示 async/sync 推理模式切换；上翼螺丝掉落后，System 2 暂停 WAM 并调用 CaP 放下电钻、拾回螺丝完成装配。",
+    ),
+    metricLabel: t("Successful assemblies · 100 continuous trials on YAM", "连续装配成功次数 · YAM 实机共 100 次试验"),
+    metrics: [
+      { label: "SFT", value: 69, unit: "/ 100" },
+      { label: "+ DAgger", value: 84, unit: "/ 100" },
+      { label: "+ Agent", value: 98, unit: "/ 100" },
+    ],
+    ariaLabel: t("Toy plane — 1× real-time agentic assembly demo", "玩具飞机——1× 实速智能体装配演示"),
+  },
+  {
+    id: "toy-tractor",
+    shortTitle: t("Toy tractor", "玩具拖拉机"),
+    title: t("Toy tractor (1× real-time episode)", "玩具拖拉机（1× 实速单局）"),
+    badge: "10:18 · 1×",
+    stat: "10:18 · 97/100",
+    video: "/videos/agentic-toy-tractor-1x.mp4",
+    poster: "/videos/agentic-toy-tractor-1x.webp",
+    summary: t(
+      "Episode 1 at 1× speed: continuous autonomous assembly of all four wheels, body turnover and drill fastening under System 2 monitoring (92% WAM, 0% CaP).",
+      "第 1 局 1× 实速：全程由 WAM 在 System 2 监控下自主完成四轮装配、翻转与电钻紧固（WAM 92%，CaP 0%）。",
+    ),
+    metricLabel: t("Successful assemblies · 100 continuous trials on YAM", "连续装配成功次数 · YAM 实机共 100 次试验"),
+    metrics: [
+      { label: "SFT", value: 51, unit: "/ 100" },
+      { label: "+ DAgger", value: 71, unit: "/ 100" },
+      { label: "+ Agent", value: 97, unit: "/ 100" },
+    ],
+    ariaLabel: t("Toy tractor — 1× real-time agentic assembly demo", "玩具拖拉机——1× 实速智能体装配演示"),
+  },
+  {
+    id: "hot-wheels",
+    shortTitle: t("Hot Wheels", "风火轮小车"),
+    title: t("Hot Wheels (1× real-time episode)", "风火轮小车（1× 实速单局）"),
+    badge: "12:45 · 1×",
+    stat: "12:45 · 97/100",
+    video: "/videos/agentic-hotwheels-1x.mp4",
+    poster: "/videos/agentic-hotwheels-1x.webp",
+    summary: t(
+      "Episode 1 at 1× speed: three live CaP recoveries — including push-over clearing of a front wheel mounted on the rear axle — before completing all four wheels and the hood.",
+      "第 1 局 1× 实速：实速展示 3 次 CaP 现场恢复（推翻车体抖落装错轴的车轮、目标校验与重试），随后完成四轮与引擎盖装配。",
+    ),
+    metricLabel: t("Successful assemblies · 100 continuous trials on YAM", "连续装配成功次数 · YAM 实机共 100 次试验"),
+    metrics: [
+      { label: "SFT", value: 23, unit: "/ 100" },
+      { label: "+ DAgger", value: 78, unit: "/ 100" },
+      { label: "+ Agent", value: 97, unit: "/ 100" },
+    ],
+    ariaLabel: t("Hot Wheels — 1× real-time agentic assembly demo", "风火轮小车——1× 实速智能体装配演示"),
+  },
+];
+
+const initialDemo = insertionPairs[0].single;
 ---
 
-<section id="insertion-demos" class="insertion-demos" aria-labelledby="insertion-demos-title">
-  <h3 id="insertion-demos-title">{t("Real-world reinforcement learning", "真机强化学习")}</h3>
+<section id="insertion-demos" class="insertion-demos" aria-labelledby="insertion-demos-title" data-demo-picker>
+  <h3 id="insertion-demos-title">{t("Real-world reinforcement learning & agentic control", "真机强化学习与 Agentic 控制")}</h3>
   <p class="contribution">
     {t(
-      "I trained the models for both insertion tasks and helped film the demos featured on the GR00T 2 project page.",
-      "我负责这两个插入任务的模型训练，并参与了 GR00T 2 项目主页所展示 demo 的拍摄。",
+      "I trained the real-world RL policies for cable and charger insertion and helped film the demos on the GR00T 2 project page. Toggle row 1 between single-skill RL and 5/5 agentic sequences, or switch to the 1× Episode 1 toy assembly clips in row 2.",
+      "我负责网线与充电器插入任务的真机 RL 模型训练，并参与了 GR00T 2 项目主页 demo 的拍摄。第一行可通过开关在「非 Agentic 单项技能」与「Agentic 连续 5 条」之间切换，第二行展示三款玩具的 1× 实速单局总装。",
     )}
   </p>
-  <div class="demo-grid">
-    {tasks.map((task) => (
-      <figure id={task.id} class="demo">
-        <video
-          controls
-          muted
-          playsinline
-          preload="none"
-          width="1280"
-          height="720"
-          poster={`${project}assets/poster/${task.video}.jpg`}
-          aria-label={t(`${task.title} — real-robot demo`, `${task.title}——真机演示`)}
-        >
-          <source src={`${project}assets/video/${task.video}.mp4`} type="video/mp4" />
-          <a href={`${project}assets/video/${task.video}.mp4`}>{t("Watch demo", "观看演示")}</a>
-        </video>
-        <figcaption>
-          <h4>{task.title}</h4>
-          <p class="metric-label">{t("Task success rate", "任务成功率")}</p>
-          <dl class="results">
-            {task.results.map((rate, index) => (
-              <div>
-                <dt>{methods[index]}</dt>
-                <dd>{rate}<span>%</span></dd>
-              </div>
-            ))}
-          </dl>
-        </figcaption>
-      </figure>
-    ))}
+  <figure class="demo demo-stage">
+    <video
+      controls
+      muted
+      playsinline
+      preload="none"
+      width="1280"
+      height="720"
+      poster={initialDemo.poster}
+      aria-label={initialDemo.ariaLabel}
+      data-picker-video
+    >
+      <source src={initialDemo.video} type="video/mp4" data-picker-source />
+      <a href={initialDemo.video} data-picker-fallback>{t("Watch demo", "观看演示")}</a>
+    </video>
+    <figcaption>
+      <div class="stage-heading">
+        <h4 data-picker-title>{initialDemo.title}</h4>
+        <span class="stage-badge" data-picker-badge>{initialDemo.badge}</span>
+      </div>
+      <p class="task-description" data-picker-summary>{initialDemo.summary}</p>
+      <p class="metric-label" data-picker-metric-label>{initialDemo.metricLabel}</p>
+      <dl class="results stage-results" data-picker-results>
+        {[0, 1, 2].map((slot) => {
+          const metric = initialDemo.metrics[slot];
+          const isHero = Boolean(metric && slot === initialDemo.metrics.length - 1);
+          return (
+            <div data-metric-slot={slot} class:list={{ "is-hero": isHero }} hidden={!metric}>
+              <dt data-metric-dt>{metric?.label ?? ""}</dt>
+              <dd><strong data-metric-val>{metric?.value ?? ""}</strong><span data-metric-unit>{metric?.unit ?? ""}</span></dd>
+            </div>
+          );
+        })}
+      </dl>
+    </figcaption>
+  </figure>
+
+  <div class="picker-groups">
+    <div class="picker-group">
+      <div class="picker-group-head">
+        <p class="picker-group-label">{t("Precision insertion · RL-trained", "精细插接（RL 训练策略）")}</p>
+        <div class="mode-toggle" role="group" aria-label={t("Switch between single-skill RL and agentic 5/5 sequence", "切换非 Agentic 单项技能与 Agentic 连续 5 条")}>
+          <button type="button" class="mode-btn is-active" aria-pressed="true" data-insertion-mode="single">
+            {t("Single skill", "非 Agentic")}
+          </button>
+          <button type="button" class="mode-btn" aria-pressed="false" data-insertion-mode="agentic">
+            {t("Agentic (5/5)", "Agentic (5 条)")}
+          </button>
+        </div>
+      </div>
+      <div class="picker-row picker-row-2" role="group" aria-label={t("Select precision insertion demo", "选择精细插接演示")}>
+        {insertionPairs.map((pair, index) => (
+          <button
+            type="button"
+            class:list={["picker-option", { "is-active": index === 0 }]}
+            aria-pressed={index === 0 ? "true" : "false"}
+            data-picker-option
+            data-insertion-key={pair.key}
+            data-single={JSON.stringify(pair.single)}
+            data-agentic={JSON.stringify(pair.agentic)}
+          >
+            <img src={pair.single.poster} width="1280" height="720" alt="" decoding="async" data-opt-img />
+            <span class="picker-option-meta">
+              <span class="picker-option-name" data-opt-name>{pair.single.shortTitle}</span>
+              <span class="picker-option-stat" data-opt-stat>{pair.single.stat}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="picker-group">
+      <p class="picker-group-label">{t("Agentic toy assembly (1× Episode 1)", "Agentic 玩具总装（1× 实速单局）")}</p>
+      <div class="picker-row picker-row-3" role="group" aria-label={t("Select toy assembly demo", "选择玩具总装演示")}>
+        {toyDemos.map((demo) => (
+          <button
+            type="button"
+            class="picker-option"
+            aria-pressed="false"
+            data-picker-option
+            data-item={JSON.stringify(demo)}
+          >
+            <img src={demo.poster} width="1280" height="720" alt="" decoding="async" />
+            <span class="picker-option-meta">
+              <span class="picker-option-name">{demo.shortTitle}</span>
+              <span class="picker-option-stat">{demo.stat}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
   </div>
+
   <p class="source-note">
     {t("Videos and results:", "视频与结果来源：")}{" "}
-    <a href={`${project}#rl`} target="_blank" rel="noopener noreferrer">NVIDIA GR00T 2</a>.
+    <a href={`${project}#rl`} target="_blank" rel="noopener noreferrer">NVIDIA GR00T 2 (#rl)</a> ·{" "}
+    <a href={`${project}#agentic-control`} target="_blank" rel="noopener noreferrer">#agentic-control</a>.
     {" "}{t(
-      "SFT → GRPO → GRPO-induced self-imitation.",
-      "SFT → GRPO → GRPO 诱导的自模仿。",
+      "RL progression: SFT → GRPO → GRPO-induced self-imitation (using successful GRPO rollouts). Toy clips are 720p web-optimized 1× Episode 1 cuts.",
+      "RL 路径：SFT → GRPO → GRPO 诱导自模仿（使用 GRPO 的成功 rollout）；玩具片段为 720p 网页优化版 1× 第 1 局实速截取。",
     )}
   </p>
 </section>
 
-<section id="agentic-demos" class="insertion-demos" aria-labelledby="agentic-demos-title">
-  <h3 id="agentic-demos-title">{t("Agentic control: from skills to long-horizon tasks", "Agentic control：从单项技能到长程任务")}</h3>
-  <p class="contribution">
-    {t(
-      "The RL-trained insertion policies also power these multi-step demos. CaP localizes, grasps and positions each part; GR00T 2 performs the precision-critical insertion; the agent sequences the steps, verifies success and calls recovery when needed.",
-      "经过 RL 训练的插入策略也用于以下多步演示：CaP 负责定位、抓取与放置，GR00T 2 执行精密插入，智能体负责步骤编排、成功验证，并在需要时调用恢复流程。",
-    )}
-  </p>
-  <div class="demo-grid">
-    {tasks.map((task) => (
-      <figure id={`agentic-${task.id}`} class="demo">
-        <video
-          controls
-          muted
-          playsinline
-          preload="none"
-          width="1280"
-          height="720"
-          poster={`${project}assets/poster/${task.extendedVideo}.jpg`}
-          aria-label={t(`${task.extendedLabel} — agentic demo`, `${task.extendedLabel}——智能体演示`)}
-        >
-          <source src={`${project}assets/video/${task.extendedVideo}.mp4`} type="video/mp4" />
-          <a href={`${project}assets/video/${task.extendedVideo}.mp4`}>{t("Watch demo", "观看演示")}</a>
-        </video>
-        <figcaption>
-          <h4>{task.extendedLabel}</h4>
-          <p class="task-description">{task.extendedDescription}</p>
-          <p class="metric-label">{t("Successful full-task runs · 20 trials", "完整任务成功次数 · 共 20 次试验")}</p>
-          <dl class="results agentic-results">
-            {task.extendedResults.map((count, index) => (
-              <div>
-                <dt>{agenticMethods[index]}</dt>
-                <dd>{count}<span>/ 20</span></dd>
-              </div>
-            ))}
-          </dl>
-        </figcaption>
-      </figure>
-    ))}
-  </div>
-  <p class="source-note">
-    {t("Videos and full-task results:", "视频与完整任务结果来源：")}{" "}
-    <a href={`${project}#agentic-control`} target="_blank" rel="noopener noreferrer">NVIDIA GR00T 2</a>.
-  </p>
-</section>
+<script>
+  interface MetricItem {
+    label: string;
+    value: number;
+    unit: string;
+  }
+
+  interface DemoPayload {
+    id: string;
+    shortTitle: string;
+    title: string;
+    badge: string;
+    stat: string;
+    video: string;
+    poster: string;
+    summary: string;
+    metricLabel: string;
+    metrics: MetricItem[];
+    ariaLabel: string;
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-demo-picker]").forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>("[data-picker-video]");
+    const source = root.querySelector<HTMLSourceElement>("[data-picker-source]");
+    const fallbackLink = root.querySelector<HTMLAnchorElement>("[data-picker-fallback]");
+    const titleEl = root.querySelector<HTMLElement>("[data-picker-title]");
+    const badgeEl = root.querySelector<HTMLElement>("[data-picker-badge]");
+    const summaryEl = root.querySelector<HTMLElement>("[data-picker-summary]");
+    const metricLabelEl = root.querySelector<HTMLElement>("[data-picker-metric-label]");
+    const resultsEl = root.querySelector<HTMLElement>("[data-picker-results]");
+    const slots = Array.from(root.querySelectorAll<HTMLElement>("[data-metric-slot]"));
+    const options = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-picker-option]"));
+    const insertionBtns = options.filter((b) => Boolean(b.dataset.insertionKey));
+    const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-insertion-mode]"));
+    if (!video || !source || !titleEl || !badgeEl || !summaryEl || !metricLabelEl || !resultsEl) return;
+
+    let currentMode: "single" | "agentic" = "single";
+    let activeBtn: HTMLButtonElement | null = options[0] ?? null;
+
+    const getPayload = (btn: HTMLButtonElement): DemoPayload | null => {
+      const raw = btn.dataset.insertionKey
+        ? btn.dataset[currentMode]
+        : btn.dataset.item;
+      return raw ? JSON.parse(raw) : null;
+    };
+
+    const applyDemo = (btn: HTMLButtonElement) => {
+      const item = getPayload(btn);
+      if (!item) return;
+      activeBtn = btn;
+      const wasPlaying = !video.paused && !video.ended;
+      video.pause();
+      source.src = item.video;
+      if (fallbackLink) fallbackLink.href = item.video;
+      video.poster = item.poster;
+      video.setAttribute("aria-label", item.ariaLabel);
+      video.load();
+      if (wasPlaying) video.play().catch(() => {});
+
+      titleEl.textContent = item.title;
+      badgeEl.textContent = item.badge;
+      summaryEl.textContent = item.summary;
+      metricLabelEl.textContent = item.metricLabel;
+
+      resultsEl.classList.toggle("is-two-col", item.metrics.length === 2);
+      slots.forEach((slotEl, idx) => {
+        const m = item.metrics[idx];
+        slotEl.hidden = !m;
+        slotEl.classList.toggle("is-hero", Boolean(m && idx === item.metrics.length - 1));
+        if (!m) return;
+        const dt = slotEl.querySelector<HTMLElement>("[data-metric-dt]");
+        const val = slotEl.querySelector<HTMLElement>("[data-metric-val]");
+        const unit = slotEl.querySelector<HTMLElement>("[data-metric-unit]");
+        if (dt) dt.textContent = m.label;
+        if (val) val.textContent = String(m.value);
+        if (unit) unit.textContent = m.unit;
+      });
+
+      options.forEach((other) => {
+        const isAct = other === btn;
+        other.classList.toggle("is-active", isAct);
+        other.setAttribute("aria-pressed", isAct ? "true" : "false");
+      });
+    };
+
+    const syncInsertionCards = () => {
+      insertionBtns.forEach((btn) => {
+        const item = getPayload(btn);
+        if (!item) return;
+        const img = btn.querySelector<HTMLImageElement>("[data-opt-img]");
+        const name = btn.querySelector<HTMLElement>("[data-opt-name]");
+        const stat = btn.querySelector<HTMLElement>("[data-opt-stat]");
+        if (img) img.src = item.poster;
+        if (name) name.textContent = item.shortTitle;
+        if (stat) stat.textContent = item.stat;
+      });
+    };
+
+    options.forEach((btn) => {
+      btn.addEventListener("click", () => applyDemo(btn));
+    });
+
+    modeBtns.forEach((mBtn) => {
+      mBtn.addEventListener("click", () => {
+        const nextMode = mBtn.dataset.insertionMode === "agentic" ? "agentic" : "single";
+        if (nextMode === currentMode && activeBtn?.dataset.insertionKey) return;
+        currentMode = nextMode;
+        modeBtns.forEach((other) => {
+          const active = other === mBtn;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        syncInsertionCards();
+        const targetBtn = activeBtn?.dataset.insertionKey ? activeBtn : insertionBtns[0];
+        if (targetBtn) applyDemo(targetBtn);
+      });
+    });
+  });
+</script>
 
 <style>
   .insertion-demos {
-    margin-top: 28px;
+    margin-top: 24px;
   }
 
   h3 {
@@ -142,17 +433,11 @@ const agenticMethods = [t("Without RL", "未使用 RL"), t("With RL", "使用 RL
   }
 
   .contribution {
-    max-width: 62ch;
-    margin-bottom: 20px;
+    max-width: 64ch;
+    margin-bottom: 16px;
     color: var(--body-ink);
     font-size: 14px;
     line-height: 1.65;
-  }
-
-  .demo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 24px;
   }
 
   .demo {
@@ -176,7 +461,7 @@ const agenticMethods = [t("Without RL", "未使用 RL"), t("With RL", "使用 RL
   }
 
   h4 {
-    margin: 12px 0 10px;
+    margin: 0;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.4;
@@ -191,17 +476,31 @@ const agenticMethods = [t("Without RL", "未使用 RL"), t("With RL", "使用 RL
   }
 
   .metric-label {
-    margin-bottom: 6px;
+    margin: 0 0 6px;
   }
 
   .results {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.5fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin: 0;
     padding: 10px 0;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
+  }
+
+  .stage-results.is-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .results > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .results > div[hidden] {
+    display: none;
   }
 
   dt {
@@ -218,29 +517,217 @@ const agenticMethods = [t("Without RL", "未使用 RL"), t("With RL", "使用 RL
     font-variant-numeric: tabular-nums;
   }
 
+  dd strong {
+    font-weight: inherit;
+  }
+
   dd span {
     margin-left: 2px;
     font-size: 15px;
   }
 
-  .results > div:last-child dd {
+  .results > div.is-hero dd {
     color: var(--green);
     font-weight: 600;
   }
 
-  .agentic-results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stage-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 6px;
+  }
+
+  .stage-badge {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    white-space: nowrap;
   }
 
   .task-description {
-    min-height: 2lh;
-    margin-bottom: 12px;
+    margin: 0 0 12px;
     color: var(--body-ink);
     font-size: 13px;
     line-height: 1.6;
   }
 
+  .picker-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .picker-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 6px;
+  }
+
+  .picker-group-head .picker-group-label {
+    margin: 0;
+  }
+
+  .picker-group-label {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
+
+  .mode-toggle {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
+    gap: 2px;
+  }
+
+  .mode-btn {
+    padding: 3px 10px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .mode-btn:hover {
+    color: var(--ink);
+  }
+
+  .mode-btn.is-active {
+    background: var(--surface);
+    color: var(--green);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 18, 22, 0.08);
+  }
+
+  .picker-row {
+    display: grid;
+    gap: 10px;
+  }
+
+  .picker-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .picker-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .picker-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 6px 8px 6px 6px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .picker-option:hover {
+    border-color: var(--line-strong);
+  }
+
+  .picker-option.is-active {
+    border-color: var(--green);
+    background: #f6faf7;
+  }
+
+  .picker-option img {
+    display: block;
+    width: 84px;
+    flex: 0 0 84px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 2px;
+    background: #111;
+  }
+
+  .picker-option-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .picker-option-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .picker-option.is-active .picker-option-name {
+    color: var(--green);
+  }
+
+  .picker-option-stat {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
   .source-note {
     margin: 12px 0 0;
+  }
+
+  @container current-work (max-width: 660px) {
+    .picker-row-3 .picker-option {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 6px;
+    }
+
+    .picker-row-3 .picker-option img {
+      width: 100%;
+      flex: none;
+    }
+  }
+
+  @container current-work (max-width: 480px) {
+    .picker-row-2,
+    .picker-row-3 {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .picker-row-3 .picker-option {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 6px;
+    }
+
+    .picker-option img,
+    .picker-row-3 .picker-option img {
+      width: 96px;
+      flex: 0 0 96px;
+    }
   }
 </style>

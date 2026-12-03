@@ -16,6 +16,19 @@ export function getPublications(language: Language) {
       project: { label: t("Project", "项目主页"), href: "https://research.nvidia.com/labs/gear/gr00t-2/" },
     },
     {
+      id: "grana",
+      shortTitle: "Grana",
+      title: "Compositional Reward Modeling for Long-Horizon Robot Manipulation",
+      metadata: t("arXiv · Nov 2026 · Co-author · NVIDIA GEAR", "arXiv · 2026 年 11 月 · 共同作者 · NVIDIA GEAR"),
+      description: t(
+        "Grana is a compositional vision–language reward model that identifies unfinished subtasks and predicts dense whole-task progress from sparse subtask-boundary and action-quality annotations, supporting zero-shot offline RL and progress-weighted behavior cloning on GR00T 2.",
+        "Grana 是一个组合式视觉语言奖励模型，基于稀疏的子任务边界与动作质量标注识别未完成子任务并预测稠密全局进度，支撑 GR00T 2 的零样本离线强化学习与进度加权行为克隆。",
+      ),
+      paper: { label: t("Paper", "论文"), href: "https://arxiv.org/abs/2611.24926" },
+      project: { label: t("Project", "项目主页"), href: "https://research.nvidia.com/labs/gear/grana/" },
+      code: { label: t("Code", "代码"), href: "https://github.com/NVlabs/Grana" },
+    },
+    {
       id: "dreamzero",
       shortTitle: "DreamZero",
       title: "World Action Models are Zero-shot Policies",

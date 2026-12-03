@@ -206,8 +206,12 @@
   }
 
   html[lang="en"] .resume-sheet {
-    font-size: 10pt;
-    line-height: 1.3;
+    font-size: 9.2pt;
+    line-height: 1.24;
+  }
+
+  html[lang="en"] .resume-header h1 {
+    font-size: 23pt;
   }
 
   .resume-header h1 {
