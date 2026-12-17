@@ -1,6 +1,6 @@
 @page {
   size: A4;
-  margin: 10mm 14mm;
+  margin: 9mm 13mm;
 }
 
 .resume-shell {
@@ -147,6 +147,20 @@
   font-weight: 600;
 }
 
+.resume-impact {
+  display: block;
+  margin-top: 4px;
+  padding-left: 9px;
+  border-left: 2px solid #c6cdd5;
+  color: #26303a;
+  font-size: 0.94em;
+}
+
+.resume-impact-label {
+  font-weight: 600;
+  color: #1d242c;
+}
+
 .resume-earlier {
   margin: 9px 0 0;
   break-inside: avoid;
@@ -200,44 +214,49 @@
 
   .resume-sheet {
     padding: 0;
-    font-size: 10.5pt;
-    line-height: 1.4;
+    font-size: 9.8pt;
+    line-height: 1.35;
     box-shadow: none;
   }
 
   html[lang="en"] .resume-sheet {
-    font-size: 9.2pt;
+    font-size: 9pt;
     line-height: 1.24;
   }
 
   html[lang="en"] .resume-header h1 {
-    font-size: 23pt;
+    font-size: 22pt;
   }
 
   .resume-header h1 {
-    font-size: 25pt;
+    font-size: 23.5pt;
     line-height: 1.15;
   }
 
   .resume-sheet section {
-    margin-top: 9px;
+    margin-top: 8px;
   }
 
   .resume-sheet h2 {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     padding-bottom: 3px;
   }
 
   .resume-job + .resume-job {
-    margin-top: 8px;
+    margin-top: 7px;
   }
 
   .resume-contributions li {
-    margin-top: 4px;
+    margin-top: 3px;
+  }
+
+  .resume-impact {
+    margin-top: 2px;
+    padding-left: 7px;
   }
 
   .resume-publication + .resume-publication,
   .resume-education + .resume-education {
-    margin-top: 6px;
+    margin-top: 5px;
   }
 }

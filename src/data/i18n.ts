@@ -1,5 +1,7 @@
 export type Language = "en" | "zh";
 
+export type RichTextSegment = string | { strong: string };
+
 export const translateFor = (language: Language) =>
   (english: string, chinese: string): string => language === "zh" ? chinese : english;
 

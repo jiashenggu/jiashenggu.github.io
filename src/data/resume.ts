@@ -1,3 +1,5 @@
+import type { RichTextSegment } from "./i18n";
+
 export const education = [
   {
     degree: "M.S. in Electrical and Computer Engineering (Machine Learning and Data Science)",
@@ -18,7 +20,7 @@ export const workExperience = [
     href: "https://www.nvidia.com/",
     location: "Shanghai, China · On-site",
     period: "Sep. 2025 - Present",
-    detail: "Generative robot policies for NVIDIA GR00T 2: GRPO, online/offline DAgger and real-robot adaptation.",
+    detail: "Post-training & real-robot deployment for NVIDIA GR00T 2: real-world GRPO, quality-aware DAgger and multi-robot RTC.",
     project: {
       name: "GR00T 2",
       href: "https://research.nvidia.com/labs/gear/gr00t-2/",
@@ -27,8 +29,22 @@ export const workExperience = [
     highlights: [
       {
         id: "grpo",
-        title: "GRPO post-training",
-        summary: "Ran GRPO post-training experiments for generative robot policies, connecting complete robot attempts, task rewards and shared policy updates. Integrated advantage statistics, collection progress and algorithm-state checkpointing to support training continuation, and iterated on demonstration data and SFT starting policies.",
+        title: "Real-world GRPO post-training & self-imitation",
+        summary: "Trained real-world RL policies for precision Ethernet cable and charger insertion. Diagnosed that initial SFT stalled against misaligned openings under sparse terminal rewards, blocking RL exploration; drove offset-realignment and back-off retry demonstrations to expand SFT recovery support, integrated complete-attempt GRPO with historical EMA baselines (retaining signal on uniform-outcome groups) and length-normalized updates, and consolidated behaviors via self-imitation.",
+        impact: {
+          label: "Results (GR00T 2 Fig. 5 & Agentic 5×)",
+          segments: [
+            "Single-skill success rose ",
+            { strong: "76% → 92% → 94%" },
+            " (cable) and ",
+            { strong: "40% → 94% → 96%" },
+            " (charger) across SFT → GRPO → self-imitation (50 trials each); replacing SFT in Agentic 5× insertion lifted full-task success ",
+            { strong: "12/20 → 19/20" },
+            " (cables) and ",
+            { strong: "2/20 → 20/20" },
+            " (chargers).",
+          ] as readonly RichTextSegment[],
+        },
         technicalNotes: [
           {
             title: "Rollouts and shared policy updates",
@@ -36,14 +52,26 @@ export const workExperience = [
           },
           {
             title: "Advantages and training state",
-            text: "The training integration supports group-relative, leave-one-out advantages and EMA baselines. Advantage statistics and algorithm state are checkpointed alongside collection progress, allowing training to continue with its state intact.",
+            text: "The training integration supports group-relative advantages and EMA baselines. Advantage statistics and algorithm state are checkpointed alongside collection progress, allowing training to continue with its state intact.",
           },
         ],
       },
       {
         id: "dagger",
-        title: "Online and offline DAgger",
-        summary: "Implemented and continue to maintain the DAgger annotation system, supporting multi-camera trajectory review, interval-level action-quality labels and task subgoals. Built data-processing components for multi-platform LeRobot conversion, state–camera alignment and quality-aware online/offline policy training.",
+        title: "Quality-aware DAgger & data curation",
+        summary: "Addressed two real-robot imitation bottlenecks — human takeovers still contain local failures (source ≠ quality), and speed-based trimming erases slow alignment pauses. Built and maintain the multi-platform LeRobot annotation/processing pipeline, co-defined frame-interval quality and subgoal labels, trimmed only boundary idle segments to keep alignment pauses and recovery history without splicing, and contributed to decoupling sampling ratios from per-action quality loss weights.",
+        impact: {
+          label: "Downstream impact",
+          segments: [
+            "Supported GR00T 2 quality-weighted DAgger on cluttered assembly (",
+            { strong: "69% → 84%" },
+            " Toy Plane, ",
+            { strong: "51% → 71%" },
+            " Toy Tractor, ",
+            { strong: "23% → 78%" },
+            " Hot Wheels; 100 trials each) and supplied subtask and quality annotations for Grana.",
+          ] as readonly RichTextSegment[],
+        },
         technicalNotes: [
           {
             title: "Temporal alignment and trimming",
@@ -57,8 +85,8 @@ export const workExperience = [
       },
       {
         id: "robots",
-        title: "Real-robot adaptation",
-        summary: "Adapted policy interfaces across Galaxea R1 Pro, Spirit AI Moz1, AgiBot and YAM, covering observations, actions, datasets and environment wrappers. Integrated RTC on AgiBot G1, coordinating prefix conditioning, inference latency and action queues for asynchronous real-robot execution.",
+        title: "Multi-embodiment adaptation & asynchronous RTC",
+        summary: "Unified observation, action, dataset and environment adapters across four platforms (Galaxea R1 Pro, Spirit AI Moz1, AgiBot G1, YAM). Integrated training-time RTC on AgiBot G1 by aligning prefix conditioning, replanning cadence and action-delivery pacing (unified latency-to-step rounding) to eliminate synchronous pauses without choppy transitions.",
         technicalNotes: [
           {
             title: "Platform interfaces",
@@ -78,7 +106,7 @@ export const workExperience = [
     href: "https://www.alibabagroup.com/",
     location: "Hangzhou, China · On-site",
     period: "Feb. 2025 - Jul. 2025",
-    detail: "Worked on a metric-driven automated training loop, connecting large-scale data selection, model training and evaluation. Evaluation feedback updates the data-selection model, with the goal of reducing manual intervention.",
+    detail: "Built a metric-driven automated training loop to reduce manual data-filtering heuristics in multimodal training, connecting large-scale selection, training and evaluation so evaluation feedback iteratively updates the data-selection model.",
   },
   {
     role: "Algorithm Engineer",
@@ -86,9 +114,9 @@ export const workExperience = [
     href: "https://www.01.ai/",
     location: "Hangzhou, Zhejiang, China · On-site",
     period: "Oct. 2023 - Jan. 2025",
-    detail: "Worked on multimodal generation and understanding: SDXL training across anime, comic-book and cinematic styles, plus data curation and model training for Yi-VL.",
+    detail: "Trained stylized SDXL models (anime, comic-book, cinematic) and contributed to data curation and training for Yi-VL.",
     additionalDetail:
-      "Worked on instruction-guided video editing, including long-video clipping and video-quality filtering. The workflow used SFT followed by direct preference optimization (DPO), with human preferences guiding clip selection and sequencing in structured editing plans.",
+      "Built long-video clipping and quality filtering for instruction-guided video editing; applied SFT + offline DPO on paired human preferences to curb sequential-slicing shortcuts and improve structured JSON clip selection.",
     technicalNotes: [
       {
         title: "Structured editing and preference data",

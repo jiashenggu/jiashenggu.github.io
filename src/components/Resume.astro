@@ -70,7 +70,17 @@ const otherLanguage = lang === "zh" ? "en" : "zh";
             {"highlights" in experience && (
               <ul class="resume-contributions">
                 {experience.highlights.map((highlight) => (
-                  <li><strong>{highlight.title}{t(".", "：")}</strong> {highlight.summary}</li>
+                  <li>
+                    <strong>{highlight.title}{t(".", "：")}</strong> {highlight.summary}
+                    {"impact" in highlight && (
+                      <span class="resume-impact">
+                        <span class="resume-impact-label">{highlight.impact.label}{t(":", "：")}</span>{" "}
+                        {highlight.impact.segments.map((segment) =>
+                          typeof segment === "string" ? segment : <strong>{segment.strong}</strong>
+                        )}
+                      </span>
+                    )}
+                  </li>
                 ))}
               </ul>
             )}
@@ -84,7 +94,11 @@ const otherLanguage = lang === "zh" ? "en" : "zh";
           <article class="resume-publication">
             <h3><a href={publication.paper.href}>{"shortTitle" in publication && `${publication.shortTitle} — `}{publication.title}</a></h3>
             <p class="resume-publication-meta">{publication.metadata}</p>
-            <p class="resume-publication-description">{publication.description}</p>
+            <p class="resume-publication-description">
+              {publication.resumeDescription.map((segment) =>
+                typeof segment === "string" ? segment : <strong>{segment.strong}</strong>
+              )}
+            </p>
           </article>
         ))}
       </section>

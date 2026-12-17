@@ -1,3 +1,4 @@
+import type { RichTextSegment } from "./i18n";
 import { education, workExperience } from "./resume";
 
 export const educationZh = [
@@ -22,12 +23,26 @@ export const workExperienceZh = [
     organization: "英伟达",
     location: "中国上海 · 现场办公",
     period: "2025年9月—至今",
-    detail: "面向 NVIDIA GR00T 2 的生成式机器人策略：GRPO、在线与离线 DAgger，以及真机适配。",
+    detail: "面向 NVIDIA GR00T 2 世界动作模型的后训练与真机落地：真机 GRPO、质量感知 DAgger 与多本体执行。",
     highlights: [
       {
         id: "grpo",
-        title: "GRPO 后训练",
-        summary: "负责生成式机器人策略的 GRPO 后训练实验，将完整任务回合、奖励反馈接入共享策略更新流程。集成优势统计、采集进度与算法状态保存，支持训练续跑，并结合示范数据与 SFT 起点迭代开展策略优化。",
+        title: "GRPO 真机后训练与自模仿",
+        summary: "负责网线与充电器精密插接的真机 RL 训练。针对稀疏奖励下早期 SFT 偏置死顶、缺乏纠偏导致 RL 难冷启动的问题，主导补采偏置对齐与退回重试示范扩充 SFT 恢复能力；结合历史 EMA 基线（解决小分组全成／全败零梯度）与步长分摊完成完整回合 GRPO，并以成功 rollout 自模仿巩固。",
+        impact: {
+          label: "实测结果（GR00T 2 Fig. 5 / Agentic 5 连插）",
+          segments: [
+            "单次插接网线 ",
+            { strong: "76% → 92% → 94%" },
+            "、充电器 ",
+            { strong: "40% → 94% → 96%" },
+            "（SFT → GRPO → 自模仿，各 50 次）；替换 Agentic 5 连插中 SFT 后，全任务 ",
+            { strong: "12/20 → 19/20" },
+            "（网线）、",
+            { strong: "2/20 → 20/20" },
+            "（充电器）。",
+          ] as readonly RichTextSegment[],
+        },
         technicalNotes: [
           {
             title: "完整回合与共享策略更新",
@@ -35,14 +50,26 @@ export const workExperienceZh = [
           },
           {
             title: "优势计算与训练状态",
-            text: "训练集成支持组内相对优势、留一法和指数移动平均（EMA）基线。优势统计、算法状态与采集进度一并保存，使训练能够保留完整状态继续运行。",
+            text: "训练集成支持组内相对优势与指数移动平均（EMA）基线。优势统计、算法状态与采集进度一并保存，使训练能够保留完整状态继续运行。",
           },
         ],
       },
       {
         id: "dagger",
-        title: "在线与离线 DAgger",
-        summary: "实现并持续维护 DAgger 标注系统，支持多相机轨迹查看、帧区间动作质量标注与任务子目标标记。构建多平台 LeRobot 数据转换、状态与相机对齐等处理组件，为基于动作质量的在线与离线策略训练提供支持。",
+        title: "质量感知 DAgger 与数据闭环",
+        summary: "针对人工接管仍含失败片段（来源 ≠ 质量）及速度阈值误删精细对准动作的问题，独立实现并维护多平台 LeRobot 标注与处理系统，与团队共定帧区间质量与子目标标准；仅裁首尾空闲以保留对准停顿与恢复历史，支持不删帧软掩码，并参与加权 BC 采样与 loss 权重设计。",
+        impact: {
+          label: "下游影响",
+          segments: [
+            "支撑团队 GR00T 2 质量加权 DAgger，将杂乱长程装配成功率由 SFT 升至 ",
+            { strong: "69% → 84%" },
+            "（玩具飞机）、",
+            { strong: "51% → 71%" },
+            "（拖拉机）、",
+            { strong: "23% → 78%" },
+            "（风火轮，各 100 次评测），并为合作论文 Grana 提供子任务与质量标注。",
+          ] as readonly RichTextSegment[],
+        },
         technicalNotes: [
           {
             title: "时序对齐与裁剪",
@@ -56,8 +83,8 @@ export const workExperienceZh = [
       },
       {
         id: "robots",
-        title: "真实机器人适配",
-        summary: "适配 Galaxea R1 Pro、Spirit AI Moz1、AgiBot 和 YAM 四种平台的观测、动作、数据集与环境接口。在 AgiBot G1 上集成 RTC，协调前缀条件、推理延迟和动作队列，实现策略推理与真机执行的异步衔接。",
+        title: "多本体适配与 RTC 异步执行",
+        summary: "统一 Galaxea R1 Pro、Spirit AI Moz1、AgiBot G1 与 YAM 四类平台接口；在 AgiBot G1 集成训练时 RTC，对齐前缀条件、重规划间隔与前台动作交付节拍（统一延迟步数换算），消除同步停顿并抑制跳动。",
         technicalNotes: [
           {
             title: "平台接口",
@@ -77,7 +104,7 @@ export const workExperienceZh = [
     organization: "阿里巴巴",
     location: "中国杭州 · 现场办公",
     period: "2025年2月—2025年7月",
-    detail: "研发指标驱动的自动训练闭环，串联大规模数据筛选、模型训练与评估，并基于评估反馈迭代更新数据选择模型，以减少人工干预。",
+    detail: "针对大规模多模态训练中人工洗数成本高的问题，研发指标驱动的自动训练闭环，串联数据筛选、训练与评测，以评测反馈迭代更新数据选择模型。",
   },
   {
     ...workExperience[2],
@@ -85,9 +112,9 @@ export const workExperienceZh = [
     organization: "零一万物（01.AI）",
     location: "中国杭州 · 现场办公",
     period: "2023年10月—2025年1月",
-    detail: "参与多模态生成与理解模型的训练：开展 SDXL 训练，覆盖二次元、美漫和电影等风格，并参与 Yi-VL 的数据筛选与模型训练。",
+    detail: "开展多风格（二次元、美漫、电影）SDXL 训练，并参与 Yi-VL 数据筛选与模型训练。",
     additionalDetail:
-      "参与指令驱动的视频剪辑工作，包括长视频裁剪与视频质量筛选。训练流程采用 SFT 和直接偏好优化（DPO），通过人工偏好优化结构化剪辑方案中的片段选择与编排。",
+      "参与指令驱动长视频剪辑的数据裁剪、质量筛选与 SFT → 离线 DPO 对齐，以成对人工偏好抑制按素材顺序机械分段，优化结构化（JSON）选段与编排。",
     technicalNotes: [
       {
         title: "结构化剪辑与偏好数据",
