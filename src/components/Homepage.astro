@@ -6,6 +6,7 @@ import RobotAdapters from "./RobotAdapters.astro";
 import GranaVisual from "./GranaVisual.astro";
 import WamComparison from "./WamComparison.astro";
 import InsertionDemos from "./InsertionDemos.astro";
+import RichText from "./RichText.astro";
 import { profile } from "../data/profile";
 import { education, workExperience } from "../data/resume";
 import { educationZh, workExperienceZh } from "../data/resume-zh";
@@ -168,7 +169,7 @@ const workDiagrams = { grpo: GrpoDiagram, dagger: DaggerDiagram, robots: RobotAd
             return (
               <article class:list={["work-topic", `topic-${highlight.id}`]} aria-labelledby={`work-topic-${highlight.id}`}>
                 <h3 id={`work-topic-${highlight.id}`}>{highlight.title}</h3>
-                <p class="work-takeaway">{highlight.summary}</p>
+                <p class="work-takeaway"><RichText segments={highlight.summary} /></p>
                 <Diagram lang={lang} />
                 <details class="work-details">
                   <summary aria-label={`${t("Technical notes", "技术补充")}：${highlight.title}`}>{t("Technical notes", "技术补充")} <span aria-hidden="true">+</span></summary>
@@ -207,10 +208,9 @@ const workDiagrams = { grpo: GrpoDiagram, dagger: DaggerDiagram, robots: RobotAd
           {earlierExperience.map((experience) => (
             <div class="work-detail-section">
               <h3>{experience.organization}</h3>
-              <p class="work-job-detail">{experience.detail}</p>
-              {"additionalDetail" in experience && (
-                <p class="work-job-additional">{experience.additionalDetail}</p>
-              )}
+              {experience.bullets.map((segments, i) => (
+                <p class={i === 0 ? "work-job-detail" : "work-job-additional"}><RichText segments={segments} /></p>
+              ))}
               {"technicalNotes" in experience && experience.technicalNotes.map((note) => (
                 <div class="technical-note">
                   <h4>{note.title}</h4>

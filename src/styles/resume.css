@@ -1,11 +1,11 @@
 @page {
   size: A4;
-  margin: 9mm 13mm;
+  margin: 12mm 14mm;
 }
 
 .resume-shell {
   width: calc(100% - 32px);
-  max-width: 1040px;
+  max-width: 992px;
   margin: 24px auto 48px;
 }
 
@@ -34,69 +34,94 @@
 }
 
 .resume-sheet {
-  padding: 40px 48px;
+  --resume-ink: #171819;
+  --resume-muted: #53565b;
+  --resume-link: #253f61;
+  padding: 44px 52px;
   background: white;
-  color: #1d242c;
+  color: #222426;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.55;
   box-shadow: 0 2px 16px #0000000c;
 }
 
 .resume-sheet a {
-  color: inherit;
+  color: var(--resume-link);
   text-decoration: none;
 }
 
-.resume-sheet a:hover {
+.resume-sheet a:hover,
+.resume-sheet a:focus-visible {
   text-decoration: underline;
 }
 
 .resume-header h1 {
   margin: 0;
+  color: var(--resume-ink);
   font-size: 2.25em;
   font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .resume-header h1 span {
-  margin-left: 12px;
-  color: #525b66;
+  margin-left: 6px;
+  color: var(--resume-muted);
   font-size: 0.5em;
   font-weight: 400;
+  letter-spacing: normal;
+  white-space: nowrap;
 }
 
 .resume-headline {
-  margin: 5px 0 0;
-  font-size: 1.0625em;
+  margin: 0;
+  color: var(--resume-ink);
   font-weight: 500;
+  text-wrap: balance;
 }
 
 .resume-contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 14px;
-  margin-top: 7px;
-  color: #414b56;
-  font-size: 0.875em;
+  gap: 4px 20px;
+  margin-top: 12px;
+  font-size: 0.91em;
+}
+
+.resume-contact a,
+.resume-contributions strong {
+  white-space: nowrap;
 }
 
 .resume-intro {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
 }
 
 .resume-sheet section {
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .resume-sheet h2 {
   margin: 0 0 12px;
   padding-bottom: 6px;
-  border-bottom: 1px solid #b9c0c8;
+  border-bottom: 1px solid #a4a6a9;
+  color: var(--resume-ink);
   font-size: 1.125em;
   font-weight: 600;
   break-after: avoid;
 }
 
+html[lang="en"] .resume-sheet h2 {
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+
+.resume-identity {
+  flex-wrap: wrap;
+}
+
+.resume-identity,
 .resume-entry-heading {
   display: flex;
   align-items: baseline;
@@ -107,63 +132,46 @@
 
 .resume-sheet h3 {
   margin: 0;
-  font-size: 1em;
+  color: var(--resume-ink);
+  font-size: 1.05em;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .resume-entry-heading h3 span {
   font-weight: 400;
 }
 
-.resume-entry-heading > p {
+.resume-entry-heading > p,
+.resume-period,
+.resume-resource {
   flex-shrink: 0;
   margin: 0;
-  font-size: 0.875em;
-  color: #414b56;
+  font-size: 0.9em;
+  color: var(--resume-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .resume-job + .resume-job {
   margin-top: 18px;
 }
 
-.resume-job-detail {
-  margin: 3px 0 0;
-  break-after: avoid;
-}
-
 .resume-contributions {
-  margin: 7px 0 0;
-  padding-left: 16px;
+  margin: 6px 0 0;
+  padding-left: 1.12em;
 }
 
 .resume-contributions li {
-  margin-top: 8px;
-  padding-left: 2px;
   break-inside: avoid;
+}
+
+.resume-contributions li + li {
+  margin-top: 7px;
 }
 
 .resume-sheet strong {
+  color: var(--resume-ink);
   font-weight: 600;
-}
-
-.resume-impact {
-  display: block;
-  margin-top: 4px;
-  padding-left: 9px;
-  border-left: 2px solid #c6cdd5;
-  color: #26303a;
-  font-size: 0.94em;
-}
-
-.resume-impact-label {
-  font-weight: 600;
-  color: #1d242c;
-}
-
-.resume-earlier {
-  margin: 9px 0 0;
-  break-inside: avoid;
 }
 
 .resume-publication,
@@ -176,14 +184,47 @@
   margin-top: 12px;
 }
 
-.resume-publication p,
-.resume-education > p {
+.resume-publication h3,
+.resume-education h3 {
+  font-size: 1em;
+}
+
+.resume-publication > p {
   margin: 2px 0 0;
 }
 
-.resume-publication-meta {
-  color: #414b56;
-  font-size: 0.875em;
+.resume-publication p strong:first-child {
+  color: var(--resume-muted);
+  font-weight: 500;
+}
+
+.resume-education {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2px 0.8em;
+  align-items: baseline;
+}
+
+.resume-degree {
+  margin: 0;
+}
+
+html[lang="en"] .resume-degree {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.resume-period {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.resume-skills {
+  margin: 18px 0 0;
+}
+
+.resume-skills strong {
+  margin-right: 0.35em;
 }
 
 @media screen and (max-width: 650px) {
@@ -193,11 +234,46 @@
   }
 
   .resume-sheet {
-    padding: 24px 20px;
+    padding: 24px 16px;
   }
 
-  .resume-entry-heading {
-    flex-wrap: wrap;
+  .resume-toolbar {
+    gap: 4px 14px;
+    padding-bottom: 12px;
+  }
+
+  .resume-toolbar .resume-download {
+    padding: 0 9px;
+  }
+
+  .resume-header h1 {
+    font-size: 2em;
+  }
+
+  .resume-headline {
+    font-size: 0.875em;
+  }
+
+  .resume-job h3 {
+    font-size: 1em;
+  }
+
+  .resume-contact {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 7px 12px;
+    font-size: clamp(13px, 3.7vw, 15px);
+  }
+
+  .resume-contact a {
+    min-height: 24px;
+  }
+
+  .resume-entry-heading,
+  .resume-education {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
@@ -214,49 +290,65 @@
 
   .resume-sheet {
     padding: 0;
-    font-size: 9.8pt;
-    line-height: 1.35;
+    font-family: "IBM Plex Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-size: 11pt;
+    line-height: 1.34;
     box-shadow: none;
+    print-color-adjust: exact;
   }
 
   html[lang="en"] .resume-sheet {
-    font-size: 9pt;
-    line-height: 1.24;
-  }
-
-  html[lang="en"] .resume-header h1 {
-    font-size: 22pt;
+    line-height: 1.28;
   }
 
   .resume-header h1 {
-    font-size: 23.5pt;
-    line-height: 1.15;
+    font-size: 23pt;
+  }
+
+  .resume-contact {
+    justify-content: space-between;
+    gap: 2pt 7pt;
+    margin-top: 5pt;
+    font-size: 10pt;
+  }
+
+  .resume-intro {
+    margin-top: 5pt;
   }
 
   .resume-sheet section {
-    margin-top: 8px;
+    margin-top: 9pt;
   }
 
   .resume-sheet h2 {
-    margin-bottom: 4px;
-    padding-bottom: 3px;
+    margin-bottom: 4pt;
+    padding-bottom: 2pt;
+  }
+
+  .resume-sheet h3 {
+    line-height: inherit;
   }
 
   .resume-job + .resume-job {
-    margin-top: 7px;
+    margin-top: 6pt;
   }
 
-  .resume-contributions li {
-    margin-top: 3px;
-  }
-
-  .resume-impact {
-    margin-top: 2px;
-    padding-left: 7px;
+  .resume-contributions,
+  .resume-contributions li + li {
+    margin-top: 2pt;
   }
 
   .resume-publication + .resume-publication,
   .resume-education + .resume-education {
-    margin-top: 5px;
+    margin-top: 4pt;
+  }
+
+  .resume-publication > p {
+    font-size: 10pt;
+    margin-top: 0;
+  }
+
+  .resume-skills {
+    margin-top: 7pt;
   }
 }

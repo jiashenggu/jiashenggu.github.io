@@ -1,5 +1,5 @@
-import type { RichTextSegment } from "./i18n";
-import { education, workExperience } from "./resume";
+import { gr00t } from "./publications";
+import { education, workExperience, yiVL } from "./resume";
 
 export const educationZh = [
   {
@@ -23,26 +23,50 @@ export const workExperienceZh = [
     organization: "英伟达",
     location: "中国上海 · 现场办公",
     period: "2025年9月—至今",
-    detail: "面向 NVIDIA GR00T 2 世界动作模型的后训练与真机落地：真机 GRPO、质量感知 DAgger 与多本体执行。",
+    detail: "负责 GR00T 2 的充电器与网线插接策略训练，研究机器人如何在错位后自主纠偏，以及如何利用人工纠正数据完成长程装配。",
     highlights: [
       {
         id: "grpo",
-        title: "GRPO 真机后训练与自模仿",
-        summary: "负责网线与充电器精密插接的真机 RL 训练。针对稀疏奖励下早期 SFT 偏置死顶、缺乏纠偏导致 RL 难冷启动的问题，主导补采偏置对齐与退回重试示范扩充 SFT 恢复能力；结合历史 EMA 基线（解决小分组全成／全败零梯度）与步长分摊完成完整回合 GRPO，并以成功 rollout 自模仿巩固。",
-        impact: {
-          label: "实测结果（GR00T 2 Fig. 5 / Agentic 5 连插）",
-          segments: [
-            "单次插接网线 ",
-            { strong: "76% → 92% → 94%" },
-            "、充电器 ",
-            { strong: "40% → 94% → 96%" },
-            "（SFT → GRPO → 自模仿，各 50 次）；替换 Agentic 5 连插中 SFT 后，全任务 ",
-            { strong: "12/20 → 19/20" },
-            "（网线）、",
-            { strong: "2/20 → 20/20" },
-            "（充电器）。",
-          ] as readonly RichTextSegment[],
-        },
+        title: "真机强化学习与自模仿",
+        summary: [
+          "用",
+          { label: "在线 GRPO", href: `${gr00t.href}#rl` },
+          " 将充电器插接成功率从 ",
+          { strong: "40% 提升至 94%" },
+          "，网线从 ",
+          { strong: "76% 提升至 92%" },
+          "。以监督微调（SFT）为基线，各策略在每项任务上独立评测 50 次；验证",
+          { label: "以太网链路", href: `${gr00t.paperHref}#page=91` },
+          "是否连通，排除虚插。",
+        ],
+        contributions: [
+          [
+            "在同一智能体中将 SFT 策略换为强化学习策略后，充电器",
+            { label: "连续五次插接", href: `${gr00t.href}#agentic-control` },
+            "的成功率从 ",
+            { strong: "2/20 提升至 20/20" },
+            "，网线从 ",
+            { strong: "12/20 提升至 19/20" },
+            "。",
+          ],
+          [
+            "分析失败轨迹发现，插头出现毫米级错位后，机械臂仍持续前推。主导补采回退重试与精细对准的示范，重新微调初始策略，缓解稀疏奖励下的冷启动问题。",
+          ],
+          [
+            "从同一 SFT 检查点出发，仅用 GRPO 训练中的完整成功轨迹做",
+            { label: "一轮自模仿", href: `${gr00t.paperHref}#page=92` },
+            "。无需额外采集或逐帧标注，充电器和网线插接成功率分别为 ",
+            { strong: "96%" },
+            " 和 ",
+            { strong: "94%" },
+            "，与在线 GRPO 接近。",
+          ],
+          [
+            "均衡分布式 GRPO 各小批次的有效步数，屏蔽填充步，修正样本权重偏差。将",
+            { label: "各场景历史奖励的指数移动平均", href: `${gr00t.paperHref}#page=86` },
+            "纳入优势估计，使曾经成功的场景在本轮全部失败时仍能提供学习信号。",
+          ],
+        ],
         technicalNotes: [
           {
             title: "完整回合与共享策略更新",
@@ -56,20 +80,19 @@ export const workExperienceZh = [
       },
       {
         id: "dagger",
-        title: "质量感知 DAgger 与数据闭环",
-        summary: "针对人工接管仍含失败片段（来源 ≠ 质量）及速度阈值误删精细对准动作的问题，独立实现并维护多平台 LeRobot 标注与处理系统，与团队共定帧区间质量与子目标标准；仅裁首尾空闲以保留对准停顿与恢复历史，支持不删帧软掩码，并参与加权 BC 采样与 loss 权重设计。",
-        impact: {
-          label: "下游影响",
-          segments: [
-            "支撑团队 GR00T 2 质量加权 DAgger，将杂乱长程装配成功率由 SFT 升至 ",
-            { strong: "69% → 84%" },
-            "（玩具飞机）、",
-            { strong: "51% → 71%" },
-            "（拖拉机）、",
-            { strong: "23% → 78%" },
-            "（风火轮，各 100 次评测），并为合作论文 Grana 提供子任务与质量标注。",
-          ] as readonly RichTextSegment[],
-        },
+        title: "示范数据质量与长程装配",
+        summary: [
+          "独立开发多本体标注平台，覆盖 ",
+          { strong: "3 万余条机器人轨迹" },
+          "，其中 1 万余条来自 DAgger。支持模型预标注与人工校正；导出 LeRobot 数据时保留失败片段作为上下文，屏蔽其模仿损失。",
+        ],
+        contributions: [
+          [
+            "用加权行为克隆训练玩具飞机装配策略。团队引入 DAgger 后，三项装配任务的平均成功率比 SFT 高 ",
+            { strong: "30 个百分点" },
+            "（每组 100 次）：玩具飞机从 69% 提升至 84%，拖拉机从 51% 提升至 71%，风火轮从 23% 提升至 78%。",
+          ],
+        ],
         technicalNotes: [
           {
             title: "时序对齐与裁剪",
@@ -83,8 +106,10 @@ export const workExperienceZh = [
       },
       {
         id: "robots",
-        title: "多本体适配与 RTC 异步执行",
-        summary: "统一 Galaxea R1 Pro、Spirit AI Moz1、AgiBot G1 与 YAM 四类平台接口；在 AgiBot G1 集成训练时 RTC，对齐前缀条件、重规划间隔与前台动作交付节拍（统一延迟步数换算），消除同步停顿并抑制跳动。",
+        title: "多本体适配与实时控制",
+        summary: [
+          "统一 Galaxea R1 Pro、Spirit AI Moz1、AgiBot G1 和 YAM 四种机器人的观测与动作接口。在 AgiBot G1 上集成实时动作分块（RTC），实现策略推理与动作执行并行。",
+        ],
         technicalNotes: [
           {
             title: "平台接口",
@@ -104,7 +129,11 @@ export const workExperienceZh = [
     organization: "阿里巴巴",
     location: "中国杭州 · 现场办公",
     period: "2025年2月—2025年7月",
-    detail: "针对大规模多模态训练中人工洗数成本高的问题，研发指标驱动的自动训练闭环，串联数据筛选、训练与评测，以评测反馈迭代更新数据选择模型。",
+    bullets: [
+      [
+        "对模型答错的问题按错误频次加权，用 CLIP 检索相似的多模态训练样本，再按困惑度筛选。根据训练和评测反馈自动更新筛选策略。初步对照实验中，该方法优于 BM25。",
+      ],
+    ],
   },
   {
     ...workExperience[2],
@@ -112,9 +141,17 @@ export const workExperienceZh = [
     organization: "零一万物（01.AI）",
     location: "中国杭州 · 现场办公",
     period: "2023年10月—2025年1月",
-    detail: "开展多风格（二次元、美漫、电影）SDXL 训练，并参与 Yi-VL 数据筛选与模型训练。",
-    additionalDetail:
-      "参与指令驱动长视频剪辑的数据裁剪、质量筛选与 SFT → 离线 DPO 对齐，以成对人工偏好抑制按素材顺序机械分段，优化结构化（JSON）选段与编排。",
+    bullets: [
+      [
+        "在 ",
+        { strong: "64 张 H800" },
+        " 上用 DeepSpeed 对 ",
+        yiVL,
+        " 进行全参数监督微调和离线 DPO。面向已上线的视频剪辑产品，筛选长视频片段、优化训练数据配比，并依据评测结果选择检查点。",
+      ],
+      ["用人工排序的 JSON 剪辑方案构造偏好对，减少模型忽视指令、照搬素材顺序的现象。"],
+      ["训练 SDXL 图像生成模型，覆盖二次元、美漫和电影等视觉风格。"],
+    ],
     technicalNotes: [
       {
         title: "结构化剪辑与偏好数据",

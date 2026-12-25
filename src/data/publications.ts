@@ -1,5 +1,11 @@
 import { translateFor, type Language, type RichTextSegment } from "./i18n";
 
+export const gr00t = {
+  name: "GR00T 2",
+  href: "https://research.nvidia.com/labs/gear/gr00t-2/",
+  paperHref: "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
+} as const;
+
 export function getPublications(language: Language) {
   const t = translateFor(language);
   const seg = (en: readonly RichTextSegment[], zh: readonly RichTextSegment[]) =>
@@ -7,7 +13,7 @@ export function getPublications(language: Language) {
   return [
     {
       id: "gr00t2",
-      shortTitle: "GR00T 2",
+      shortTitle: gr00t.name,
       title: "Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
       metadata: t("NVIDIA whitepaper · Nov 2026 · Contributor · NVIDIA GEAR", "NVIDIA 白皮书 · 2026 年 11 月 · 贡献者 · NVIDIA GEAR"),
       description: t(
@@ -16,14 +22,24 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          "Next-generation world action model jointly predicting video and actions across grippers, dexterous hands and humanoids (CoRL 2026); contributions in real-world GRPO & self-imitation, quality-aware DAgger and multi-robot adaptation.",
+          { strong: "NVIDIA whitepaper 2026 · Contributor." },
+          " RL post-training and self-imitation (",
+          { label: "Fig. 5", href: `${gr00t.paperHref}#page=10` },
+          "), assembly and insertion (",
+          { label: "Fig. 7", href: `${gr00t.paperHref}#page=11` },
+          ").",
         ],
         [
-          "联合预测未来视频与机器人动作的新一代世界动作模型（CoRL 2026）；个人贡献聚焦精密插接真机 GRPO 与自模仿、质量感知 DAgger 及多本体适配。",
+          { strong: "NVIDIA 白皮书 2026 · 贡献者" },
+          "　真机强化学习与自模仿（",
+          { label: "图 5", href: `${gr00t.paperHref}#page=10` },
+          "）、长程装配与连续插接（",
+          { label: "图 7", href: `${gr00t.paperHref}#page=11` },
+          "）。",
         ],
       ),
-      paper: { label: t("Whitepaper", "白皮书"), href: "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf" },
-      project: { label: t("Project", "项目主页"), href: "https://research.nvidia.com/labs/gear/gr00t-2/" },
+      paper: { label: t("Whitepaper", "白皮书"), href: gr00t.paperHref },
+      project: { label: t("Project", "项目主页"), href: gr00t.href },
     },
     {
       id: "grana",
@@ -36,30 +52,16 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          "Compositional VLM reward model predicting dense progress from sparse subtask/quality labels, cutting error ",
+          { strong: "arXiv 2026 · Co-author." },
+          " Built annotation tools. Progress RMSE was ",
           { strong: "20.7%" },
-          " on 50 unseen tasks and lifting GR00T 2 offline RL (",
-          { strong: "50%→65%" },
-          ", ",
-          { strong: "42%→67%" },
-          ") and weighted BC (",
-          { strong: "50%→75%" },
-          ", ",
-          { strong: "42%→67%" },
-          ").",
+          " below RoboMeter's on 50 unseen tasks.",
         ],
         [
-          "组合式视觉语言奖励模型，基于稀疏子任务与质量标注预测稠密进度，在 50 个未见任务上降低进度误差 ",
+          { strong: "arXiv 2026 · 共同作者" },
+          "　开发子任务标注工具。50 个未见任务的进度预测 RMSE 较 RoboMeter 低 ",
           { strong: "20.7%" },
-          "，支撑 GR00T 2 离线 RL（",
-          { strong: "50%→65%" },
-          "、",
-          { strong: "42%→67%" },
-          "）与进度加权 BC（",
-          { strong: "50%→75%" },
-          "、",
-          { strong: "42%→67%" },
-          "）。",
+          "。",
         ],
       ),
       paper: { label: t("Paper", "论文"), href: "https://arxiv.org/abs/2611.24926" },
@@ -77,18 +79,16 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          "14B world action model on a video diffusion backbone — ",
-          { strong: "7 Hz" },
-          " closed-loop control, ",
-          { strong: ">2×" },
-          " generalization over VLA baselines.",
+          { strong: "CoRL 2026 · Co-author." },
+          " Implemented ",
+          { label: "Savitzky-Golay filtering", href: "https://arxiv.org/html/2602.15922v1#A4.SS3.p4.1" },
+          " to reduce action jitter in the 14B world action model.",
         ],
         [
-          "基于预训练视频扩散骨干的 14B 世界动作模型，实现 ",
-          { strong: "7 Hz" },
-          " 闭环真机控制，相对 VLA 基线取得 ",
-          { strong: ">2×" },
-          " 泛化提升。",
+          { strong: "CoRL 2026 · 共同作者" },
+          "　为 14B 世界动作模型实现 ",
+          { label: "Savitzky-Golay 滤波", href: "https://arxiv.org/html/2602.15922v1#A4.SS3.p4.1" },
+          "，减少真机执行时的动作抖动。",
         ],
       ),
       paper: { label: t("Paper", "论文"), href: "https://arxiv.org/abs/2602.15922" },
@@ -108,14 +108,17 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          "Evaluated generalization failures of instruction-following models under paraphrased, perturbed and conciseness-varied task instructions, pinpointing surface shortcuts from fine-tuning.",
+          { strong: "Findings of ACL 2023 · First author." },
+          " T5-3B ablations on 154 tasks showed examples can mask instruction errors.",
         ],
         [
-          "系统评测指令改写、扰动与详略变化下指令遵循模型的泛化失效，定位微调引入的表面捷径与鲁棒性瓶颈。",
+          { strong: "Findings of ACL 2023 · 第一作者" },
+          "　在 154 个未见任务上开展 T5-3B 消融实验，发现示例可能掩盖指令错误。",
         ],
       ),
       paper: { label: t("ACL Anthology", "ACL 论文库"), href: "https://aclanthology.org/2023.findings-acl.875/" },
       pdf: { label: t("Paper PDF", "论文 PDF"), href: "https://aclanthology.org/2023.findings-acl.875.pdf" },
+      code: { label: t("Code & data", "代码与数据"), href: "https://github.com/jiashenggu/Tk-Instruct" },
     },
   ] as const;
 }

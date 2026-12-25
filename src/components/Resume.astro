@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RichText from "./RichText.astro";
 import { profile } from "../data/profile";
 import { education, workExperience } from "../data/resume";
 import { educationZh, workExperienceZh } from "../data/resume-zh";
 import { getPublications } from "../data/publications";
-import { resumePaths, translateFor, type Language } from "../data/i18n";
+import { resumePaths, translateFor, type Language, type RichTextSegment } from "../data/i18n";
 import "../styles/resume.css";
 
 interface Props {
@@ -17,7 +18,26 @@ const name = t(profile.name, profile.nativeName);
 const homePath = t("/", "/zh/");
 const pageEducation = lang === "zh" ? educationZh : education;
 const pageExperience = lang === "zh" ? workExperienceZh : workExperience;
-const publications = getPublications(lang);
+const jobs = pageExperience.map((experience) => {
+  const bullets = "highlights" in experience
+    ? experience.highlights.flatMap<readonly RichTextSegment[]>((highlight) => [
+        highlight.summary,
+        ...("contributions" in highlight ? highlight.contributions : []),
+      ])
+    : experience.bullets;
+  return { experience, bullets };
+});
+const [gr00t2, grana, dreamzero, robustness] = getPublications(lang);
+const publications = [
+  { paper: gr00t2, resource: { label: t("Demos", "真机演示"), href: `${profile.siteUrl}${homePath}#insertion-demos` } },
+  { paper: dreamzero, resource: dreamzero.project },
+  { paper: grana, resource: grana.code },
+  { paper: robustness, resource: robustness.code },
+];
+const skills = t(
+  "Python, PyTorch · VLM, VLA, WAM · Reinforcement learning, imitation learning · MLOps",
+  "Python、PyTorch · VLM、VLA、WAM · 分布式训练、强化学习、模仿学习、偏好优化",
+);
 const resume = resumePaths[lang];
 const alternatePaths = { en: resumePaths.en.page, zh: resumePaths.zh.page };
 const otherLanguage = lang === "zh" ? "en" : "zh";
@@ -39,66 +59,45 @@ const otherLanguage = lang === "zh" ? "en" : "zh";
 
     <main class="resume-sheet">
       <header class="resume-header">
-        <h1>{name}{" "}<span lang={t("zh-CN", "en")}>{t(profile.nativeName, profile.name)}</span></h1>
-        <p class="resume-headline">{pageExperience[0].role} · {pageExperience[0].organization} GEAR</p>
+        <div class="resume-identity">
+          <h1>{name}{" "}<span lang={t("zh-CN", "en")}>{t(profile.nativeName, profile.name)}</span></h1>
+          <p class="resume-headline">{pageExperience[0].role} · {t("Robot Learning & Multimodal AI", "机器人学习与多模态大模型")}</p>
+        </div>
         <div class="resume-contact">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href={`tel:+86${profile.phone}`}>{profile.phone}</a>
+          <a href={`tel:+86${profile.phone}`}>{lang === "en" && "+86 "}{profile.phone}</a>
           <a href={profile.siteUrl + homePath}>{new URL(profile.siteUrl).host}{lang === "zh" && "/zh/"}</a>
           <a href={profile.sameAs[0]}>{t("Google Scholar", "Google 学术")}</a>
           <a href={profile.sameAs[1]}>GitHub</a>
+          <a href={profile.sameAs[2]}>LinkedIn</a>
         </div>
         <p class="resume-intro">{profile.introduction[lang]}</p>
       </header>
 
       <section aria-labelledby="resume-experience">
         <h2 id="resume-experience">{t("Experience", "工作经历")}</h2>
-        {pageExperience.map((experience) => (
+        {jobs.map(({ experience, bullets }) => (
           <article class="resume-job">
             <div class="resume-entry-heading">
-              <h3>{experience.organization}{"highlights" in experience && " GEAR"} <span>· {experience.role}</span></h3>
+              <h3>{experience.organization}{"highlights" in experience && t(" GEAR", "（NVIDIA GEAR）")} <span>· {experience.role}</span></h3>
               <p>{experience.period}</p>
             </div>
-            {"additionalDetail" in experience ? (
-              <ul class="resume-contributions">
-                <li class="resume-job-detail">{experience.detail}</li>
-                <li class="resume-earlier">{experience.additionalDetail}</li>
-              </ul>
-            ) : (
-              <p class="resume-job-detail">{experience.detail}</p>
-            )}
-            {"highlights" in experience && (
-              <ul class="resume-contributions">
-                {experience.highlights.map((highlight) => (
-                  <li>
-                    <strong>{highlight.title}{t(".", "：")}</strong> {highlight.summary}
-                    {"impact" in highlight && (
-                      <span class="resume-impact">
-                        <span class="resume-impact-label">{highlight.impact.label}{t(":", "：")}</span>{" "}
-                        {highlight.impact.segments.map((segment) =>
-                          typeof segment === "string" ? segment : <strong>{segment.strong}</strong>
-                        )}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul class="resume-contributions">
+              {bullets.map((segments) => <li><RichText segments={segments} /></li>)}
+            </ul>
           </article>
         ))}
       </section>
 
       <section aria-labelledby="resume-publications">
-        <h2 id="resume-publications">{t("Selected publications", "代表论文")}</h2>
-        {publications.map((publication) => (
+        <h2 id="resume-publications">{t("Selected Publications & Technical Reports", "代表论文与技术报告")}</h2>
+        {publications.map(({ paper, resource }) => (
           <article class="resume-publication">
-            <h3><a href={publication.paper.href}>{"shortTitle" in publication && `${publication.shortTitle} — `}{publication.title}</a></h3>
-            <p class="resume-publication-meta">{publication.metadata}</p>
-            <p class="resume-publication-description">
-              {publication.resumeDescription.map((segment) =>
-                typeof segment === "string" ? segment : <strong>{segment.strong}</strong>
-              )}
-            </p>
+            <div class="resume-entry-heading">
+              <h3 lang="en"><a href={paper.paper.href}>{"shortTitle" in paper && `${paper.shortTitle}: `}{paper.title}</a></h3>
+              <a class="resume-resource" href={resource.href}>{resource.label}</a>
+            </div>
+            <p><RichText segments={paper.resumeDescription} /></p>
           </article>
         ))}
       </section>
@@ -107,14 +106,13 @@ const otherLanguage = lang === "zh" ? "en" : "zh";
         <h2 id="resume-education">{t("Education", "教育背景")}</h2>
         {pageEducation.map((item) => (
           <article class="resume-education">
-            <div class="resume-entry-heading">
-              <h3>{item.institution}</h3>
-              <p>{item.period}</p>
-            </div>
-            <p>{item.degree}</p>
+            <h3>{item.institution}</h3>
+            <p class="resume-degree">{item.degree}</p>
+            <p class="resume-period">{item.period}</p>
           </article>
         ))}
       </section>
+      <p class="resume-skills"><strong>{t("Skills:", "专业技能")}</strong>{" "}{skills}</p>
     </main>
   </div>
 </BaseLayout>

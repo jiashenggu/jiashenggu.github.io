@@ -1,15 +1,17 @@
-import type { RichTextSegment } from "./i18n";
+import { gr00t } from "./publications";
+
+export const yiVL = { label: "Yi-VL-34B", href: "https://huggingface.co/01-ai/Yi-VL-34B" } as const;
 
 export const education = [
   {
     degree: "M.S. in Electrical and Computer Engineering (Machine Learning and Data Science)",
     institution: "University of Southern California",
-    period: "Aug. 2021 - May 2023",
+    period: "Aug 2021 – May 2023",
   },
   {
     degree: "B.E. in Telecommunications Engineering",
     institution: "Xidian University",
-    period: "Sep. 2017 - Jun. 2021",
+    period: "Sep 2017 – Jun 2021",
   },
 ] as const;
 
@@ -19,32 +21,52 @@ export const workExperience = [
     organization: "NVIDIA",
     href: "https://www.nvidia.com/",
     location: "Shanghai, China · On-site",
-    period: "Sep. 2025 - Present",
-    detail: "Post-training & real-robot deployment for NVIDIA GR00T 2: real-world GRPO, quality-aware DAgger and multi-robot RTC.",
-    project: {
-      name: "GR00T 2",
-      href: "https://research.nvidia.com/labs/gear/gr00t-2/",
-      paperHref: "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
-    },
+    period: "Sep 2025 – Present",
+    detail: "I train GR00T 2 to insert cables and chargers, recover from misalignment and assemble toys using human corrections.",
+    project: gr00t,
     highlights: [
       {
         id: "grpo",
-        title: "Real-world GRPO post-training & self-imitation",
-        summary: "Trained real-world RL policies for precision Ethernet cable and charger insertion. Diagnosed that initial SFT stalled against misaligned openings under sparse terminal rewards, blocking RL exploration; drove offset-realignment and back-off retry demonstrations to expand SFT recovery support, integrated complete-attempt GRPO with historical EMA baselines (retaining signal on uniform-outcome groups) and length-normalized updates, and consolidated behaviors via self-imitation.",
-        impact: {
-          label: "Results (GR00T 2 Fig. 5 & Agentic 5×)",
-          segments: [
-            "Single-skill success rose ",
-            { strong: "76% → 92% → 94%" },
-            " (cable) and ",
-            { strong: "40% → 94% → 96%" },
-            " (charger) across SFT → GRPO → self-imitation (50 trials each); replacing SFT in Agentic 5× insertion lifted full-task success ",
-            { strong: "12/20 → 19/20" },
-            " (cables) and ",
-            { strong: "2/20 → 20/20" },
-            " (chargers).",
-          ] as readonly RichTextSegment[],
-        },
+        title: "Real-robot GRPO and self-imitation",
+        summary: [
+          "Raised insertion success from ",
+          { strong: "40% to 94%" },
+          " for chargers and ",
+          { strong: "76% to 92%" },
+          " for cables with ",
+          { label: "online GRPO", href: `${gr00t.href}#rl` },
+          " vs. SFT. Evaluated each policy in 50 trials per task and verified ",
+          { label: "Ethernet connectivity", href: `${gr00t.paperHref}#page=91` },
+          ".",
+        ],
+        contributions: [
+          [
+            "Replacing SFT with RL in the same agent raised success on ",
+            { label: "five consecutive insertions", href: `${gr00t.href}#agentic-control` },
+            " from ",
+            { strong: "2/20 to 20/20" },
+            " for chargers and from ",
+            { strong: "12/20 to 19/20" },
+            " for Ethernet cables.",
+          ],
+          [
+            "Traced failures to millimeter-scale misalignment and led the collection of corrective demonstrations. Retrained the SFT policy to back off, realign and retry before sparse-reward RL.",
+          ],
+          [
+            "Matched online RL with one round of ",
+            { label: "self-imitation", href: `${gr00t.paperHref}#page=92` },
+            " on successful GRPO rollouts. From the same SFT checkpoint, reached ",
+            { strong: "96%" },
+            " for chargers and ",
+            { strong: "94%" },
+            " for cables without new data or labels.",
+          ],
+          [
+            "Balanced valid steps across distributed GRPO minibatches to correct sample-weight bias. Used ",
+            { label: "per-scene reward memory", href: `${gr00t.paperHref}#page=86` },
+            " in advantage estimation to retain a learning signal in all-failure groups.",
+          ],
+        ],
         technicalNotes: [
           {
             title: "Rollouts and shared policy updates",
@@ -58,20 +80,19 @@ export const workExperience = [
       },
       {
         id: "dagger",
-        title: "Quality-aware DAgger & data curation",
-        summary: "Addressed two real-robot imitation bottlenecks — human takeovers still contain local failures (source ≠ quality), and speed-based trimming erases slow alignment pauses. Built and maintain the multi-platform LeRobot annotation/processing pipeline, co-defined frame-interval quality and subgoal labels, trimmed only boundary idle segments to keep alignment pauses and recovery history without splicing, and contributed to decoupling sampling ratios from per-action quality loss weights.",
-        impact: {
-          label: "Downstream impact",
-          segments: [
-            "Supported GR00T 2 quality-weighted DAgger on cluttered assembly (",
-            { strong: "69% → 84%" },
-            " Toy Plane, ",
-            { strong: "51% → 71%" },
-            " Toy Tractor, ",
-            { strong: "23% → 78%" },
-            " Hot Wheels; 100 trials each) and supplied subtask and quality annotations for Grana.",
-          ] as readonly RichTextSegment[],
-        },
+        title: "Quality-aware DAgger and data curation",
+        summary: [
+          "Built an annotation platform for ",
+          { strong: "30,000+ robot trajectories" },
+          ", including 10,000+ DAgger rollouts. Designed LeRobot exports to keep failed actions in context but out of the imitation loss.",
+        ],
+        contributions: [
+          [
+            "Trained toy plane assembly policies with weighted behavior cloning. Adding DAgger to SFT raised our team's success rate by ",
+            { strong: "30 percentage points" },
+            " across three tasks (143/300 to 233/300).",
+          ],
+        ],
         technicalNotes: [
           {
             title: "Temporal alignment and trimming",
@@ -85,8 +106,10 @@ export const workExperience = [
       },
       {
         id: "robots",
-        title: "Multi-embodiment adaptation & asynchronous RTC",
-        summary: "Unified observation, action, dataset and environment adapters across four platforms (Galaxea R1 Pro, Spirit AI Moz1, AgiBot G1, YAM). Integrated training-time RTC on AgiBot G1 by aligning prefix conditioning, replanning cadence and action-delivery pacing (unified latency-to-step rounding) to eliminate synchronous pauses without choppy transitions.",
+        title: "Deployment across four robot platforms",
+        summary: [
+          "Unified camera, state and action interfaces across Galaxea R1 Pro, Spirit AI Moz1, AgiBot G1 and YAM. Deployed real-time chunking (RTC) on G1 to overlap inference with action execution.",
+        ],
         technicalNotes: [
           {
             title: "Platform interfaces",
@@ -105,18 +128,30 @@ export const workExperience = [
     organization: "Alibaba Group",
     href: "https://www.alibabagroup.com/",
     location: "Hangzhou, China · On-site",
-    period: "Feb. 2025 - Jul. 2025",
-    detail: "Built a metric-driven automated training loop to reduce manual data-filtering heuristics in multimodal training, connecting large-scale selection, training and evaluation so evaluation feedback iteratively updates the data-selection model.",
+    period: "Feb 2025 – Jul 2025",
+    bullets: [
+      [
+        "Retrieved multimodal training examples with CLIP using questions the model missed. Weighting queries by error frequency and filtering by perplexity outperformed BM25 in initial tests.",
+      ],
+    ],
   },
   {
     role: "Algorithm Engineer",
     organization: "01.AI",
     href: "https://www.01.ai/",
     location: "Hangzhou, Zhejiang, China · On-site",
-    period: "Oct. 2023 - Jan. 2025",
-    detail: "Trained stylized SDXL models (anime, comic-book, cinematic) and contributed to data curation and training for Yi-VL.",
-    additionalDetail:
-      "Built long-video clipping and quality filtering for instruction-guided video editing; applied SFT + offline DPO on paired human preferences to curb sequential-slicing shortcuts and improve structured JSON clip selection.",
+    period: "Oct 2023 – Jan 2025",
+    bullets: [
+      [
+        "Fine-tuned the ",
+        yiVL,
+        " vision-language model with DeepSpeed on ",
+        { strong: "64 H800 GPUs" },
+        ". Optimized data mixtures and selected checkpoints for full-parameter SFT and offline DPO.",
+      ],
+      ["Aligned clip order in a production video editor with user intent using human-ranked JSON plans."],
+      ["Trained SDXL models to generate images in anime, comic book and cinematic styles."],
+    ],
     technicalNotes: [
       {
         title: "Structured editing and preference data",

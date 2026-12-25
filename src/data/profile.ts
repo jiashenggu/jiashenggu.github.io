@@ -4,8 +4,8 @@ export const profile = {
   headline: "Research Engineer at NVIDIA GEAR",
   jobTitle: "Research Engineer, NVIDIA GEAR",
   introduction: {
-    en: "I work on post-training for generative robot policies, connecting GRPO reinforcement learning, demonstration data and real-robot execution.",
-    zh: "我从事生成式机器人策略的后训练，将 GRPO 强化学习、示范数据与真实机器人的执行连接起来。",
+    en: "I train GR00T 2 on real robots at NVIDIA GEAR. At 01.AI, I fine-tuned Yi-VL-34B for video editing.",
+    zh: "在 NVIDIA GEAR 负责 GR00T 2 的真机后训练，此前在零一万物从事 Yi-VL-34B 的指令微调与偏好对齐。",
   },
   description:
     "Jiasheng Gu, NVIDIA GEAR Research Engineer, works on generative robot policies and post-training, with a background in multimodal generation and understanding.",

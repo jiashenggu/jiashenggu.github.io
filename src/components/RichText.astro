@@ -1,0 +1,15 @@
+---
+import type { RichTextSegment } from "../data/i18n";
+
+interface Props {
+  segments: readonly RichTextSegment[];
+}
+
+const { segments } = Astro.props;
+---
+
+{segments.map((segment) =>
+  typeof segment === "string" ? segment :
+  "strong" in segment ? <strong>{segment.strong}</strong> :
+  <a href={segment.href}>{segment.label}</a>
+)}
