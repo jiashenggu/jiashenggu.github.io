@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { access, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { preview } from "astro";
@@ -30,6 +30,11 @@ try {
     const pdfHref = await page.locator("[data-resume-pdf]").getAttribute("href");
     if (!pdfHref) throw new Error(`Missing PDF download destination: ${route}`);
     const destination = path.join(root, "dist", pdfHref.slice(1));
+    // Keep the approved English application PDF byte-for-byte as copied by Astro.
+    if (route === "/resume/") {
+      await access(destination);
+      continue;
+    }
     await mkdir(path.dirname(destination), { recursive: true });
     await page.pdf({
       path: destination,

@@ -111,10 +111,47 @@
   break-after: avoid;
 }
 
+html[lang="en"] .resume-sheet {
+  --resume-ink: #142c3a;
+  --resume-muted: #445a65;
+  --resume-link: #075d65;
+  color: #202e37;
+}
+
+html[lang="en"] .resume-header h1 {
+  font-family: Cambria, var(--serif);
+  font-weight: 700;
+}
+
+html[lang="en"] .resume-headline {
+  font-weight: 600;
+}
+
+html[lang="en"] .resume-intro {
+  white-space: pre-line;
+}
+
+html[lang="en"] .resume-headline span,
+html[lang="en"] .resume-contributions li::marker,
+html[lang="en"] .resume-sheet h2,
+html[lang="en"] .resume-publication p strong:first-child,
+html[lang="en"] .resume-skills strong {
+  color: var(--resume-link);
+}
+
+html[lang="en"] .resume-publication h3 a {
+  color: var(--resume-ink);
+}
+
+.resume-resource time {
+  margin-left: 0.75em;
+}
+
 html[lang="en"] .resume-sheet h2 {
   font-size: 1em;
   text-transform: uppercase;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.1em;
+  border-color: #8dafb2;
 }
 
 .resume-identity {
@@ -269,6 +306,14 @@ html[lang="en"] .resume-degree {
     min-height: 24px;
   }
 
+  html[lang="en"] .resume-contact {
+    display: flex;
+  }
+
+  html[lang="en"] .resume-contributions strong {
+    white-space: normal;
+  }
+
   .resume-entry-heading,
   .resume-education {
     display: flex;
@@ -298,7 +343,8 @@ html[lang="en"] .resume-degree {
   }
 
   html[lang="en"] .resume-sheet {
-    line-height: 1.28;
+    font-size: 10pt;
+    line-height: 1.2;
   }
 
   .resume-header h1 {

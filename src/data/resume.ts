@@ -1,6 +1,12 @@
 import { gr00t } from "./publications";
 
 export const yiVL = { label: "Yi-VL-34B", href: "https://huggingface.co/01-ai/Yi-VL-34B" } as const;
+const gr00tRL = { label: gr00t.name, href: `${gr00t.href}#rl` } as const;
+
+export const resumeIntroduction = [
+  "At NVIDIA GEAR, I turn ", gr00tRL, "'s successful RL rollouts into model-generated supervision.\n",
+  "At 01.AI, I aligned ", yiVL, " with human preferences for a production video editor.",
+] as const;
 
 export const education = [
   {
@@ -39,34 +45,6 @@ export const workExperience = [
           { label: "Ethernet connectivity", href: `${gr00t.paperHref}#page=91` },
           ".",
         ],
-        contributions: [
-          [
-            "Replacing SFT with RL in the same agent raised success on ",
-            { label: "five consecutive insertions", href: `${gr00t.href}#agentic-control` },
-            " from ",
-            { strong: "2/20 to 20/20" },
-            " for chargers and from ",
-            { strong: "12/20 to 19/20" },
-            " for Ethernet cables.",
-          ],
-          [
-            "Traced failures to millimeter-scale misalignment and led the collection of corrective demonstrations. Retrained the SFT policy to back off, realign and retry before sparse-reward RL.",
-          ],
-          [
-            "Matched online RL with one round of ",
-            { label: "self-imitation", href: `${gr00t.paperHref}#page=92` },
-            " on successful GRPO rollouts. From the same SFT checkpoint, reached ",
-            { strong: "96%" },
-            " for chargers and ",
-            { strong: "94%" },
-            " for cables without new data or labels.",
-          ],
-          [
-            "Balanced valid steps across distributed GRPO minibatches to correct sample-weight bias. Used ",
-            { label: "per-scene reward memory", href: `${gr00t.paperHref}#page=86` },
-            " in advantage estimation to retain a learning signal in all-failure groups.",
-          ],
-        ],
         technicalNotes: [
           {
             title: "Rollouts and shared policy updates",
@@ -85,13 +63,6 @@ export const workExperience = [
           "Built an annotation platform for ",
           { strong: "30,000+ robot trajectories" },
           ", including 10,000+ DAgger rollouts. Designed LeRobot exports to keep failed actions in context but out of the imitation loss.",
-        ],
-        contributions: [
-          [
-            "Trained toy plane assembly policies with weighted behavior cloning. Adding DAgger to SFT raised our team's success rate by ",
-            { strong: "30 percentage points" },
-            " across three tasks (143/300 to 233/300).",
-          ],
         ],
         technicalNotes: [
           {
@@ -157,6 +128,74 @@ export const workExperience = [
         title: "Structured editing and preference data",
         text: "The model takes an instruction and one or more videos as input and produces a JSON editing plan. Human comparisons between two candidate plans for the same input provide paired preference data for DPO training.",
       },
+    ],
+  },
+] as const;
+
+export const resumeJobs = [
+  {
+    experience: workExperience[0],
+    bullets: [
+      [
+        "Matched online RL on two real-robot tasks with supervised fine-tuning on ", gr00tRL,
+        "'s own successful rollouts. Ran 50 fresh ",
+        { label: "evaluation trials", href: `${gr00t.paperHref}#page=93` },
+        " per task and policy. Verified ",
+        { label: "live Ethernet links", href: `${gr00t.paperHref}#page=92` },
+        " to guard against proxy gaming.",
+      ],
+      [
+        { strong: "Online GRPO" }, " raised insertion success from ", { strong: "40% to 94%" },
+        " for chargers and ", { strong: "76% to 92%" }, " for Ethernet cables.",
+      ],
+      [
+        "One round of ", { label: "self-imitation", href: `${gr00t.paperHref}#page=87` },
+        " from the ", { label: "same SFT checkpoint", href: `${gr00t.paperHref}#page=92` },
+        " reached ", { strong: "96%" }, " on chargers and ", { strong: "94%" },
+        " on cables. Fine-tuned on complete, successful GRPO training rollouts without collecting new data or labeling frames.",
+      ],
+      [
+        "Corrected sample-weight bias in distributed GRPO by balancing minibatches and masking padded steps. Incorporated per-scene reward memory into GRPO advantage estimation to retain learning signals in all-failure groups.",
+      ],
+      [
+        "Diagnosed insertion failures at millimeter-scale offsets and led the collection of corrective demonstrations. Retrained the SFT policy for ",
+        { strong: "fine alignment and error recovery" }, " before GRPO with sparse terminal rewards.",
+      ],
+      [
+        "Led development of a multi-robot annotation pipeline for ", { strong: "30,000+ trajectories" },
+        " (", { strong: "10,000+ DAgger rollouts" },
+        "). Converted subtask boundaries and action-quality labels into per-step progress targets and loss masks. Enabled annotators to refine model-generated action labels derived from existing subgoals.",
+      ],
+      [
+        "Trained Toy Plane assembly policies with SFT and ", { strong: "weighted behavior cloning" },
+        ". Adding DAgger to SFT raised overall success by ", { strong: "30 percentage points" },
+        " across Toy Plane, Toy Tractor and Hot Wheels (143/300 to 233/300).",
+      ],
+    ],
+  },
+  {
+    experience: workExperience[1],
+    bullets: [
+      [
+        "Developed a ", { strong: "CLIP" }, " selector for multimodal training data that outperformed ",
+        { strong: "BM25" }, " in initial tests.",
+      ],
+      [
+        "Queried CLIP with questions the model answered incorrectly, weighted by error count over three attempts. Filtered matches by model perplexity and compared fixed scores with scores updated after training.",
+      ],
+    ],
+  },
+  {
+    experience: workExperience[2],
+    bullets: [
+      [
+        "Fine-tuned all parameters of ", yiVL,
+        ", a multimodal transformer, with SFT and offline DPO. Refined data mixtures and selected checkpoints for distributed training with ",
+        { strong: "DeepSpeed" }, " on ", { strong: "64 H800 GPUs" }, ".",
+      ],
+      [
+        "Trained a production video editor to generate JSON edit plans from video frames and user instructions. Discouraged copying the source clip order by training on human rankings of alternative plans for each input.",
+      ],
     ],
   },
 ] as const;

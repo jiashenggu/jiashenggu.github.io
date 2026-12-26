@@ -24,8 +24,9 @@ src/
   scripts/             Live Google Scholar citation count
   styles/              Site, diagrams, and screen/print résumé styles
 scripts/
-  export-resume.mjs    Generate PDFs from the built résumé pages
+  export-resume.mjs    Verify the English download and print the Chinese résumé
 public/
+  resume/              Approved English application PDF
   images/              Project images and site icons
   fonts/               Self-hosted IBM Plex fonts and their OFL licenses
 google_scholar_crawler/
@@ -55,8 +56,8 @@ npm run build
 npm audit --audit-level=moderate
 ```
 
-`npm run build` writes the static site to `dist/` and generates both résumé PDFs
-from the built résumé pages. `npm run setup:pdf` installs the browser once;
+`npm run build` writes the static site to `dist/`, copies the English application
+PDF unchanged and prints the Chinese résumé. `npm run setup:pdf` installs the browser once;
 on Linux, add `-- --with-deps` if its system libraries are missing. The Chinese
 PDF needs a CJK system font; the deploy workflow downloads Noto Sans CJK SC
 from GitHub rather than relying on apt.
@@ -66,15 +67,15 @@ Use `npm run preview` after building to check the PDF download links.
 
 - Shared profile, introduction and links: `src/data/profile.ts`
 - Shared publications: `src/data/publications.ts`
-- Shared education and work experience: `src/data/resume.ts` and `src/data/resume-zh.ts`. The homepage and résumé use the same core descriptions verbatim; PDF export prints that résumé. Optional `technicalNotes` add implementation details in the homepage's expandable sections without rewriting the core descriptions. The résumé and PDF omit these supplements.
+- Education and work experience: `src/data/resume.ts` and `src/data/resume-zh.ts`. English résumé bullets share employer, role and dates with the homepage. The expandable `technicalNotes` are homepage-only.
 - Current-work diagrams: `src/components/`; the complete technical descriptions remain in native expandable details.
 - Homepage layout: `src/components/Homepage.astro`; résumé layout: `src/components/Resume.astro`
 - English routes: `/` and `/resume/`; Chinese routes: `/zh/` and `/zh/resume/`
 - Styling: `src/styles/global.css`, `src/styles/home.css`, `src/styles/work-visuals.css`, `src/styles/resume.css`, and `src/styles/fonts.css`
 
-The PDFs are generated assets in `dist/resume/` and `dist/zh/resume/`, not
-separate content to edit or commit. Every site build regenerates them; deployment
-fails if PDF export fails, so an older PDF cannot silently accompany new HTML.
+Keep the English web résumé in sync with `public/resume/Jiasheng-Gu-Resume-en.pdf`
+when replacing the application PDF. The Chinese PDF is generated from the web
+résumé on every build. Do not edit or commit files in `dist/`.
 
 ## Deployment
 

@@ -6,6 +6,18 @@ export const gr00t = {
   paperHref: "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf",
 } as const;
 
+const coleadUrl = "https://aclanthology.org/2023.pandl-1.7";
+export const colead = {
+  title: "Co-evolving data-driven and NLU-driven Synthesizers for Generating Code in Domain Growth and Data Scarcity",
+  paper: { href: `${coleadUrl}/` },
+  table: { label: "Table 5", href: `${coleadUrl}.pdf#page=8` },
+  resumeDescription: [
+    { strong: "First author, Pan-DL Workshop at EMNLP." },
+    " Developed ", { label: "Colead", href: `${coleadUrl}.pdf#page=3` },
+    "'s ", { strong: "three-round" }, " self-improvement loop. Reused CodeT5's encoder to guide automated data generation. Traced an ATIS regression to broader API retrieval.",
+  ],
+} as const;
+
 export function getPublications(language: Language) {
   const t = translateFor(language);
   const seg = (en: readonly RichTextSegment[], zh: readonly RichTextSegment[]) =>
@@ -22,10 +34,10 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          { strong: "NVIDIA whitepaper 2026 · Contributor." },
-          " RL post-training and self-imitation (",
+          { strong: "Contributor, NVIDIA whitepaper." },
+          " RL and ", { label: "self-imitation", href: `${gr00t.paperHref}#page=87` }, " (",
           { label: "Fig. 5", href: `${gr00t.paperHref}#page=10` },
-          "), assembly and insertion (",
+          "). Compared SFT and RL within the same agent (",
           { label: "Fig. 7", href: `${gr00t.paperHref}#page=11` },
           ").",
         ],
@@ -52,8 +64,8 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          { strong: "arXiv 2026 · Co-author." },
-          " Built annotation tools. Progress RMSE was ",
+          { strong: "Co-author, arXiv." },
+          " Built Grana's annotation tools. Progress RMSE was ",
           { strong: "20.7%" },
           " below RoboMeter's on 50 unseen tasks.",
         ],
@@ -79,10 +91,10 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          { strong: "CoRL 2026 · Co-author." },
-          " Implemented ",
-          { label: "Savitzky-Golay filtering", href: "https://arxiv.org/html/2602.15922v1#A4.SS3.p4.1" },
-          " to reduce action jitter in the 14B world action model.",
+          { strong: "Co-author, CoRL." },
+          " Implemented Savitzky-Golay filtering to reduce action jitter in the 14B policy (",
+          { label: "App. D.3", href: "https://arxiv.org/html/2602.15922v1#A4.SS3.p4.1" },
+          ").",
         ],
         [
           { strong: "CoRL 2026 · 共同作者" },
@@ -108,8 +120,9 @@ export function getPublications(language: Language) {
       ),
       resumeDescription: seg(
         [
-          { strong: "Findings of ACL 2023 · First author." },
-          " T5-3B ablations on 154 tasks showed examples can mask instruction errors.",
+          { strong: "First author, Findings of ACL." },
+          " T5-3B ablations on ", { strong: "154 held-out tasks" },
+          " showed examples can mask instruction errors.",
         ],
         [
           { strong: "Findings of ACL 2023 · 第一作者" },
